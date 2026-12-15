@@ -1,0 +1,8 @@
+# 忽略大型官方歷屆試題 PDF 與聽力 MP3 壓縮檔（避免 Repo 過大並保持 GitHub Pages 輕量快速）
+歷屆試題_106-115年/*/*.pdf
+歷屆試題_106-115年/*/*.zip
+# 本機中文檔名副本（GitHub 以 index.html 為主頁）
+會考英文弱底自學寶典.html
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#3b5bdb" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="會考英文自學" />
+<title>會考英文弱底自學寶典｜10年文法SOP × 單字盲解 × 即時互動測驗</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #3b5bdb;
+    --primary-dark: #2f4ac2;
+    --primary-soft: #eef2ff;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  /* Header & Dashboard */
+  .hero {
+    background: linear-gradient(135deg, #2b45b8 0%, #4c6ef5 60%, #5c7cfa 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+  }
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    letter-spacing: 0.5px;
+  }
+  .hero p {
+    margin: 6px 0 0;
+    opacity: 0.92;
+    font-size: 0.96rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .stat-card {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .stat-label { font-size: 0.78rem; opacity: 0.88; }
+  .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+  /* Sticky Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: var(--primary-soft); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(59,91,219,0.28); }
+  .badge-count {
+    background: var(--red);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+  .tab-btn.active .badge-count { background: #fff; color: var(--red); }
+
+  main { padding: 24px 0 64px; }
+  .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 1.28rem; color: #0f172a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { margin: 16px 0 8px; font-size: 1.06rem; color: #1e293b; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: -4px 0 14px; }
+
+  /* Daily SOP Steps */
+  .sop-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .sop-step {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .sop-step .step-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .sop-step .step-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 4px; color: #0f172a; }
+  .sop-step p { margin: 0; font-size: 0.87rem; color: #475569; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-soft); font-weight: 800; color: #334155; }
+  tr:hover td { background: #fafcff; }
+  .jump-link {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .jump-link:hover { background: var(--primary); color: #fff; }
+
+  /* Checkable Study Plan */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+  }
+  .plan-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .plan-item:hover { border-color: var(--primary); background: #fff; }
+  .plan-item.done { background: var(--green-soft); border-color: #a7f3d0; }
+  .plan-item.done .plan-title { text-decoration: line-through; color: var(--green); }
+  .plan-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border-radius: 6px; border: 2px solid #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px; background: #fff; font-weight: 900; color: #fff;
+  }
+  .plan-item.done .plan-check { background: var(--green); border-color: var(--green); }
+  .plan-meta { font-size: 0.76rem; font-weight: 800; color: var(--primary); }
+  .plan-title { font-weight: 700; font-size: 0.93rem; color: #0f172a; }
+  .plan-tip { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* Unit Selector Pills */
+  .unit-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .unit-pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 11px;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s;
+    position: relative;
+  }
+  .unit-pill:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .unit-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59,91,219,0.25);
+  }
+  .unit-pill .u-num { font-size: 0.74rem; font-weight: 800; opacity: 0.8; display: flex; justify-content: space-between; }
+  .unit-pill .u-name { font-size: 0.92rem; font-weight: 800; margin-top: 2px; }
+  .unit-pill.completed:not(.active) { border-color: #6ee7b7; background: #f0fdf9; }
+  .u-done-tag { color: var(--green); font-weight: 900; }
+  .unit-pill.active .u-done-tag { color: #a7f3d0; }
+
+  /* Teaching Content Boxes */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  }
+  .tag-blue { background: var(--primary-soft); color: var(--primary); }
+  .tag-amber { background: var(--amber-soft); color: #92400e; }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+
+  .callout {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  .callout-blue { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+  .callout-red { background: var(--red-soft); border-left: 4px solid var(--red); color: #7f1d1d; }
+  .callout-amber { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #78350f; }
+
+  .sop-list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 10px; }
+  .sop-list li {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 15px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .sop-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 2px 9px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  code {
+    background: #eef2ff;
+    color: #2f4ac2;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em;
+    font-weight: 700;
+  }
+
+  /* Highlight Clue & Mask Block */
+  mark {
+    background: #fde68a;
+    color: #78350f;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 800;
+  }
+  .no-highlight mark {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-weight: inherit;
+  }
+  .mask {
+    display: inline-block;
+    background: #1e293b;
+    color: #94a3b8;
+    border-radius: 5px;
+    padding: 0 6px;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    vertical-align: baseline;
+    cursor: help;
+  }
+
+  /* Example Box */
+  .example-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #fcfdff;
+  }
+  .example-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .example-year { font-weight: 800; font-size: 0.84rem; color: var(--primary); background: var(--primary-soft); padding: 2px 10px; border-radius: 999px; }
+  .example-sentence {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 8px 0;
+  }
+  .example-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: #334155;
+    margin: 8px 0;
+  }
+  .example-opts span { background: #f1f5f9; padding: 3px 10px; border-radius: 7px; }
+  .example-steps {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    font-size: 0.91rem;
+  }
+  .example-steps p { margin: 4px 0; }
+
+  /* Toolbar / Buttons */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+  .btn-success { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-success:hover { opacity: 0.92; color: #fff; }
+  .btn-amber { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+  .btn-danger { background: var(--red-soft); border-color: #fca5a5; color: var(--red); }
+  .btn-toggle.on { background: #1e293b; border-color: #1e293b; color: #fff; }
+
+  /* Interactive Question Card */
+  .q-card {
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .q-card.correct { border-color: var(--green); background: #fafffd; }
+  .q-card.wrong { border-color: var(--red); background: #fffafa; }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 900; color: var(--primary); font-size: 0.9rem; }
+  .q-stem { font-size: 1.04rem; font-weight: 600; color: #0f172a; margin-bottom: 12px; white-space: pre-line; }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #e2e8f0; color: #334155;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+  .opt-btn.is-correct { border-color: var(--green) !important; background: var(--green-soft) !important; color: #065f46; }
+  .opt-btn.is-correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.is-wrong { border-color: var(--red) !important; background: var(--red-soft) !important; color: #991b1b; }
+  .opt-btn.is-wrong .opt-letter { background: var(--red); color: #fff; }
+
+  .q-hint {
+    margin-top: 10px;
+    padding: 9px 13px;
+    background: var(--amber-soft);
+    border-radius: 9px;
+    font-size: 0.88rem;
+    color: #78350f;
+  }
+  .q-feedback {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.91rem;
+  }
+  .q-feedback.ok { background: var(--green-soft); border: 1px solid #a7f3d0; color: #065f46; }
+  .q-feedback.no { background: var(--red-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+  .q-reveal {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #334155;
+  }
+
+  /* Cloze Passage Box */
+  .cloze-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0 18px;
+    line-height: 1.9;
+    font-size: 1.01rem;
+  }
+  .cloze-blank {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 900;
+    padding: 0 8px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  /* Exam Timer & Result Banner */
+  .exam-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #1e293b;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .timer-display { font-size: 1.25rem; font-weight: 900; font-family: Consolas, monospace; color: #fde68a; }
+  .result-banner {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eef2ff 100%);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .result-score { font-size: 2.2rem; font-weight: 900; color: var(--primary); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .empty-state .big-emoji { font-size: 3rem; margin-bottom: 8px; }
+
+  .unit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 680px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 1.32rem; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <h1>📘 會考英文弱底自學寶典</h1>
+        <p>106–115 近十年會考高頻文法 SOP × 單字看不懂盲解術 × 即時批改互動題庫（全離線自動存檔）</p>
+      </div>
+      <button class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="resetAllProgress()">🔄 重置學習紀錄</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">📚 已完成文法單元</div>
+        <div class="stat-val" id="statUnits">0 / 10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✍️ 累計練習題數</div>
+        <div class="stat-val" id="statAnswered">0 / 60</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🎯 目前作答正確率</div>
+        <div class="stat-val" id="statAcc">--%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📕 錯題本待消滅</div>
+        <div class="stat-val" id="statMistakes">0 題</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="container">
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="sop" onclick="switchTab('sop')">🧭 學生自學 SOP</button>
+      <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📚 10大文法教學＋範例</button>
+      <button class="tab-btn" data-tab="masked" onclick="switchTab('masked')">🙈 單字遮罩盲解特訓</button>
+      <button class="tab-btn" data-tab="mock" onclick="switchTab('mock')">🏆 綜合練習與模擬考</button>
+      <button class="tab-btn" data-tab="mistakes" onclick="switchTab('mistakes')">📕 我的錯題本 <span class="badge-count" id="navMistakeBadge">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: STUDENT SELF-STUDY SOP ==================== -->
+  <section id="tab-sop" class="tab-panel active">
+    <div class="card">
+      <h2>🧭 給自己在家讀書的你：每日 25 分鐘「自學循環 SOP」</h2>
+      <p class="subtitle">英文底子不好沒關係！會考文法不是「翻譯大賽」，而是「找暗號的配對遊戲」。每天照著這 5 步走，不用死背厚文法書，也能穩穩把文法基本盤搶下來！</p>
+      <div class="sop-flow">
+        <div class="sop-step">
+          <span class="step-num">STEP 1｜3 分鐘</span>
+          <div class="step-title">先看「選項長相＋3 步口訣」</div>
+          <p>打開「10大文法教學」，只看這單元「選項長什麼樣子」與「3 步 SOP」，不背難懂文法術語。</p>
+        </div>
+        <div class="sop-step">
+          <span class="step-num">STEP 2｜5 分鐘</span>
+          <div class="step-title">開「單字遮罩」看歷屆真題</div>
+          <p>按下範例裡的 <strong>🙈 單字遮罩開關</strong>，親眼確認：就算難字全塗黑，只靠黃色暗號照樣秒解！</p>
+        </div>
+        <div class="sop-step">
+          <span class="step-num">STEP 3｜10 分鐘</span>
+          <div class="step-title">立刻寫本單元「即時互動題」</div>
+          <p>學完馬上做底下 3 題，點選答案<strong>立刻知道對錯</strong>；卡住可先按「💡 看暗號提示」再選。</p>
+        </div>
+        <div class="sop-step">
+          <span class="step-num">STEP 4｜5 分鐘</span>
+          <div class="step-title">進「📕 錯題本」消滅錯題</div>
+          <p>寫錯的題目會自動存進錯題本！立刻重寫一次，搞懂漏看哪個暗號，把錯題清零才算過關。</p>
+        </div>
+        <div class="sop-step">
+          <span class="step-num">STEP 5｜週末 18 分鐘</span>
+          <div class="step-title">不看單元名，挑戰綜合測驗</div>
+          <p>每學完 3 個單元，到「🏆 綜合練習」點「隨機快刷 10 題」或計時模擬考，練出考場直覺！</p>
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="switchTab('learn')">🚀 立刻開始第 1 單元教學 →</button>
+        <button class="btn btn-amber" onclick="switchTab('masked')">🙈 先試玩「單字看不懂盲解挑戰」</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔍 單字看不懂也能得分！「4 步驟盲解大法」總口訣</h2>
+      <div class="callout callout-amber">
+        <strong>⚡ 破關鐵律：從今天起，做選擇題「反過來做」——先看 (A)(B)(C)(D) 選項，不要先硬翻題目！</strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">第 1 步：看到選項長這樣…</th>
+              <th style="width:22%;">3 秒判定考點</th>
+              <th style="width:36%;">第 2 步：去題目掃描什麼「免費暗號」？</th>
+              <th style="width:14%;">直達教學</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>同動詞變 4 種樣子<br><code>cook / cooked / was cooking / has cooked</code></td>
+              <td><strong>動詞時態</strong><br><span style="color:var(--red);font-size:0.8rem;">10 年 37 題・年年必考</span></td>
+              <td>找時間字（<code>now / Listen! / yesterday / at the time / since / for / until / before</code>）、看另一句有沒有 <code>-ed</code> 或 <code>will</code></td>
+              <td><button class="jump-link" onclick="jumpToUnit(1)">單元 1–3</button></td>
+            </tr>
+            <tr>
+              <td>短代名詞／數量詞<br><code>one / another / the other / both / mine / it</code></td>
+              <td><strong>代名詞與不定代名詞</strong><br><span style="color:var(--primary);font-size:0.8rem;">10 年 16 題</span></td>
+              <td>找數字（<code>two / three</code> 算數學）、找 <code>by ___</code>、找 <code>except</code>、看空格後面有沒有名詞</td>
+              <td><button class="jump-link" onclick="jumpToUnit(4)">單元 4</button></td>
+            </tr>
+            <tr>
+              <td>四個連接詞／轉承語<br><code>but / so / or / Although / For example</code></td>
+              <td><strong>連接詞邏輯</strong><br><span style="color:var(--primary);font-size:0.8rem;">10 年 12 題</span></td>
+              <td>標記前後句<strong>正負號（＋／－）</strong>：一正一反選 <code>but/although</code>；祈使句配壞事選 <code>or</code>；後面列舉例子選 <code>For example</code></td>
+              <td><button class="jump-link" onclick="jumpToUnit(5)">單元 5</button></td>
+            </tr>
+            <tr>
+              <td>主動與 <code>be + p.p.</code> 混搭<br><code>shares / is shared / are shared</code></td>
+              <td><strong>被動語態</strong><br><span style="color:var(--primary);font-size:0.8rem;">近 4 年連考</span></td>
+              <td>掃描明牌 <code>by</code>、判斷主詞是人還是「東西」、核對 <code>be 動詞</code> 與單複數</td>
+              <td><button class="jump-link" onclick="jumpToUnit(6)">單元 6</button></td>
+            </tr>
+            <tr>
+              <td>混有 <code>who / that / which</code> 或 <code>V-ing / to V</code></td>
+              <td><strong>關代與找主要動詞</strong><br><span style="color:var(--primary);font-size:0.8rem;">10 年 6 題</span></td>
+              <td>用<strong>括號消去法</strong>遮掉長修飾語，數全句有幾個真正動詞（一句只能 1 個！）</td>
+              <td><button class="jump-link" onclick="jumpToUnit(7)">單元 7</button></td>
+            </tr>
+            <tr>
+              <td>四個小助動詞／be 動詞<br><code>am / do / does / will / can it</code></td>
+              <td><strong>助動詞替代與問句</strong><br><span style="color:var(--primary);font-size:0.8rem;">110–115 狂出</span></td>
+              <td><strong>照鏡子！</strong>回頭看前一個動詞是 be、情態助動詞、還是一般動詞（派 do/does/did）</td>
+              <td><button class="jump-link" onclick="jumpToUnit(8)">單元 8</button></td>
+            </tr>
+            <tr>
+              <td><code>V原 / to V / V-ing / V-ed</code></td>
+              <td><strong>不定詞/動名詞/感官/祈使</strong><br><span style="color:var(--primary);font-size:0.8rem;">只看空格前 2 字</span></td>
+              <td>緊盯空格正前方：<code>It took...</code>→to V；<code>enjoy</code>→V-ing；<code>watch/see + 人</code>→V/V-ing；<code>If..., / so</code>→原形</td>
+              <td><button class="jump-link" onclick="jumpToUnit(9)">單元 9–10</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📅 6 週（12 次）弱底自學打卡課表</h2>
+      <p class="subtitle">依「投資報酬率（好拿分 × 最常考）」排好順序！每完成一次就點擊卡片打勾，系統會自動幫你存檔進度。</p>
+      <div class="plan-grid" id="studyPlanGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 10 GRAMMAR UNITS ==================== -->
+  <section id="tab-learn" class="tab-panel">
+    <div class="unit-pills" id="unitPills"></div>
+    <div id="unitContent"></div>
+  </section>
+
+  <!-- ==================== TAB 3: MASKED BLIND-SOLVE ==================== -->
+  <section id="tab-masked" class="tab-panel">
+    <div class="card">
+      <h2>🙈 單字看不懂也能全對！10 題「單字遮罩盲解特訓」</h2>
+      <p class="subtitle">我們故意把題目裡你可能會卡住的難字全部塗成 <span class="mask">████</span>！請不要怕，直接先看選項 → 找黃色暗號 → 套用 SOP 選出正確答案。寫完後可以按「👀 揭曉被遮住的原字」確認喔！</p>
+      <div class="toolbar">
+        <button class="btn btn-toggle on" id="maskedHighlightBtn" onclick="toggleMaskedHighlight()">💡 黃色暗號提示：開啟中</button>
+        <button class="btn" onclick="resetSection('masked')">🔄 重寫這 10 題</button>
+        <span style="margin-left:auto; font-weight:800; color:var(--primary);" id="maskedScoreLabel"></span>
+      </div>
+      <div id="maskedQuestionsWrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: COMPREHENSIVE MOCK EXAM ==================== -->
+  <section id="tab-mock" class="tab-panel">
+    <div class="card">
+      <h2>🏆 全真仿會考綜合練習與計時測驗</h2>
+      <p class="subtitle">在真正考場上，題目不會告訴你考哪一個單元！這裡有 15 題混合單題 ＋ 1 篇 5 題文法克漏字，也能隨時點「隨機快刷 10 題」天天練手感。</p>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="modeInstantBtn" onclick="setMockMode('instant')">⚡ 即時對錯模式（20題）</button>
+        <button class="btn" id="modeTimedBtn" onclick="setMockMode('timed')">⏱️ 全真計時測驗（18分鐘交卷）</button>
+        <button class="btn btn-amber" id="modeRandomBtn" onclick="setMockMode('random')">🔀 隨機抽 10 題快刷</button>
+      </div>
+      <div id="mockArea"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: MISTAKE NOTEBOOK ==================== -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="card">
+      <h2>📕 我的專屬錯題本（消滅錯題，分數才真的會漲！）</h2>
+      <p class="subtitle">你在任何分頁答錯的題目都會自動存到這裡！在錯題本直接重做一次，答對後點擊「✅ 我已學會，移出錯題本」，目標是把錯題全部清零！</p>
+      <div id="mistakesWrap"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const APP_DATA = {"units": [{"id": 1, "shortTitle": "進行式時態", "title": "單元 1：現在進行式 vs. 過去進行式", "stars": "★★★★★", "count": "10 年 13 題（最穩送分王）", "optionLook": "同一個動詞變出 4 種樣子，且混有 am/is/are + V-ing 與 was/were + V-ing", "situation": ["<strong>現在進行式（am/is/are + V-ing）</strong>：①「就在現在這一秒」正在做；②「很快就要發生」的近期計畫或節日（如 is coming、are going camping this weekend）。", "<strong>過去進行式（was/were + V-ing）</strong>：會考超級常客！「過去某件事突然發生的那一刻，另一個人<strong>正在</strong>做某事」（10 年狂考 7 題！）。"], "sop": ["<strong>找另一句的動詞，先分「現在區」還是「過去區」</strong>：看到 <code>now / Listen! / Look! / today / this weekend / is / can</code> → 鎖定<strong>現在區</strong>（先刪 was/were 和 -ed）；看到 <code>yesterday / this morning / at the time / cried / got / did / went</code> → 鎖定<strong>過去區</strong>（先刪 am/is/are 和 have/has）。", "<strong>判斷是不是「正在做」</strong>：過去區看到 <code>When + 過去式</code> 或 <code>at the time（就在那時）</code>，90% 選 <code>was/were + V-ing</code>！現在區看到 <code>Listen! / Look! / now</code> 或「週末計畫」，選 <code>am/is/are + V-ing</code>。", "<strong>最後核對單複數</strong>：I → am/was；單數 → is/was；複數（you/we/they/kids/stories）→ are/were。"], "trap": "別看到「週末 this weekend」就急著只找 will！會考愛考「現在進行式表近期即將發生」（如 112 Q12 <code>are going camping this weekend</code>、114 Q10 <code>Christmas is coming</code>）。", "examples": [{"year": "112 年會考 Q6", "normal": "Rex <mark>did not</mark> feel the earthquake <mark>this morning</mark>. He ______ in the park <mark>at the time</mark>.", "masked": "Rex <mark>did not</mark> <span class='mask'>████</span> the <span class='mask'>████████</span> <mark>this morning</mark>. He ______ in the park <mark>at the time</mark>.", "options": ["(A) jogged", "(B) was jogging", "(C) has jogged", "(D) would jog"], "ans": "(B) was jogging", "steps": ["Step 1：就算 feel、earthquake、jog 全不認識！看到 <mark>did not</mark> 與 <mark>this morning</mark> → 鎖定<strong>過去區</strong>，先刪 (C) has jogged。", "Step 2：看到結尾超大暗號 <mark>at the time（就在那時候）</mark> → 當時正在做某事！", "Step 3：主詞 He 是單數 → 100% 鎖定 <strong>(B) was jogging</strong>！"]}, {"year": "107 年會考 Q3", "normal": "<mark>When</mark> the baby <mark>cried</mark>, Mr. Wu ______ in the kitchen and <mark>did not</mark> hear it.", "masked": "<mark>When</mark> the baby <mark>cried</mark>, Mr. Wu ______ in the <span class='mask'>██████</span> and <mark>did not</mark> hear it.", "options": ["(A) cooked", "(B) was cooking", "(C) has cooked", "(D) is going to cook"], "ans": "(B) was cooking", "steps": ["Step 1：看到 <mark>cried</mark> 與 <mark>did not</mark> → <strong>過去區</strong>，直接刪掉現在區的 (C)(D)！", "Step 2：看到 <mark>When + 過去式</mark>（寶寶突然哭的時候），另一個動作當時正在進行。", "Step 3：選過去進行式 <strong>(B) was cooking</strong>！"]}, {"year": "115 年會考 Q19", "normal": "Tom: Sam, could you help me in the kitchen <mark>now</mark>?<br>Sam: No, I ______ TV. It's the most important game of the season.", "masked": "Tom: Sam, could you help me in the <span class='mask'>██████</span> <mark>now</mark>?<br>Sam: No, I ______ TV.", "options": ["(A) watch", "(B) watched", "(C) have watched", "(D) am watching"], "ans": "(D) am watching", "steps": ["Step 1：眼睛雷達掃到 <mark>now</mark>（現在這一秒！）。", "Step 2：現在正在做的動作 → 秒選現在進行式 <strong>(D) am watching</strong>！"]}]}, {"id": 2, "shortTitle": "過去式vs完成式", "title": "單元 2：過去簡單式 vs. 現在完成式 vs. used to", "stars": "★★★★★", "count": "10 年 15 題（最愛設陷阱！）", "optionLook": "選項同時出現 V-ed（過去式）、have/has + p.p.（現在完成式），有時混有 used to + V", "situation": ["核心只有一個問題：<strong>「這件事現在還在繼續嗎？還是早就結束了？」</strong>", "<strong>現在完成式（have/has + p.p.）</strong>：從過去持續到現在，或「到現在還沒做完」。", "<strong>過去簡單式（V-ed）</strong>：動作已經結束、跟現在切斷；若強調「以前常這樣，現在沒了」→ 用 <code>used to + V</code>。"], "sop": ["<strong>先找「現在完成式鐵招牌」</strong>：看到 <code>since + 過去時間/過去式</code>、<code>in the last ... / for the past ...</code>、或句尾 <code>yet</code>／「現在還沒看」→ 直接選 <code>have/has + p.p.</code>！", "<strong>再查「已結束的過去暗號」</strong>：看到 <code>yesterday / this morning / this afternoon / when he was six / before becoming...</code> → 選過去式 <code>V-ed</code>！", "<strong>看到懷舊／今昔對比詞</strong>（<code>In my school days / those days / at that time / But all this changed</code>）且選項出現 <code>used to + V</code> → 優先鎖定 <code>used to</code>！"], "trap": "⚠️ <strong>會考第一名陷阱！</strong>看到 <code>for a week / for several years</code> 千萬不要無腦選現在完成式！一定要往後看有沒有 <code>before + 過去式</code> 或 <code>gave it up（已經放棄）</code>！只要動作已經結束，就必須選<strong>過去簡單式 V-ed</strong>！（111 Q19、112 Q20 連續兩年考這招！）", "examples": [{"year": "110 年會考 Q5", "normal": "Paul misses his parents a lot. He ______ them <mark>since</mark> he <mark>came</mark> to work in Taiwan a year ago.", "masked": "Paul <span class='mask'>████</span> his parents a lot. He ______ them <mark>since</mark> he <mark>came</mark> to work in Taiwan a year ago.", "options": ["(A) didn't see", "(B) doesn't see", "(C) hasn't seen", "(D) won't see"], "ans": "(C) hasn't seen", "steps": ["Step 1：眼睛直接掃到鐵招牌 <mark>since + 過去式 (came)</mark>！", "Step 2：<code>since</code> 專門配現在完成式，連 misses 不認識都沒關係，秒選 <strong>(C) hasn't seen</strong>！"]}, {"year": "112 年會考 Q20（⚠️經典陷阱）", "normal": "I ______ swimming <mark>for several years before I went</mark> to this high school. I <mark>gave it up</mark> because of heavy schoolwork.", "masked": "I ______ <span class='mask'>████████</span> <mark>for several years before I went</mark> to this high school. I <mark>gave it up</mark> because of <span class='mask'>████</span> <span class='mask'>████████</span>.", "options": ["(A) have practiced", "(B) am practicing", "(C) practiced", "(D) would practice"], "ans": "(C) practiced", "steps": ["Step 1：很多學生看到 <code>for several years</code> 就衝動選 (A)，直接中招！", "Step 2：往後看暗號：<mark>before I went</mark>（過去式）＋ <mark>gave it up</mark>（已經放棄結束了！）。", "Step 3：已經結束、與現在斷開 → 選過去簡單式 <strong>(C) practiced</strong>！"]}, {"year": "108 年會考 Q13", "normal": "<mark>In my school days</mark>, I ______ to English radio programs <mark>every day</mark>. That <mark>was</mark> how I learned English <mark>at that time</mark>.", "masked": "<mark>In my school days</mark>, I ______ to English <span class='mask'>█████</span> <span class='mask'>████████</span> <mark>every day</mark>. That <mark>was</mark> how I learned English <mark>at that time</mark>.", "options": ["(A) listen", "(B) have listened", "(C) used to listen", "(D) was listening"], "ans": "(C) used to listen", "steps": ["Step 1：看到 <mark>In my school days</mark> + <mark>every day</mark> + <mark>at that time</mark>（過去每天的習慣）。", "Step 2：強調以前常做、現在已經不是學生了 → 鎖定 <strong>(C) used to listen</strong>！"]}]}, {"id": 3, "shortTitle": "現在代未來", "title": "單元 3：未來式與「條件／時間子句現在代未來」", "stars": "★★★★★", "count": "112–114 連三年必考！", "optionLook": "題目裡有 if / until / before / when，選項混有 will V、現在簡單式、過去式", "situation": ["<strong>近年（112、113、114 年）連續三年出題的超熱門考點！</strong>", "當句子講「未來還沒發生的事」，只要空格緊跟在 <code>if / when / before / after / until</code> 後面，英文規定<strong>絕對不能放 will</strong>，必須用<strong>現在簡單式</strong>代替未來！"], "sop": ["<strong>先看空格「是不是緊跟在 if / when / before / after / until 後面」</strong>：<br>→ 如果是！且另一句已有 <code>will / should / can / 祈使句</code> → <strong>立刻刪掉 will 和過去式，選現在簡單式</strong>（記得看主詞有沒有第三人稱單數加 -s！）。", "<strong>如果空格在「沒有 if/when/before/until 的主要子句」</strong>：<br>→ 看 if 子句是現在式，主要子句就選未來式 <code>will + V</code>！", "<strong>碰到 <code>There ___</code> 記死這句</strong>：英文裡<strong>絕對沒有</strong> <code>There has / There will have</code>！只有 <code>There is / are / will be</code>！"], "trap": "⚠️ 學生最常照中文直翻：「直到他<strong>將會</strong>找到公寓」就誤選 <code>until he will find</code>！記住口訣：<strong>「if / until / before 後面，will 是禁藥，看到就畫叉！」</strong>", "examples": [{"year": "113 年會考 Q11", "normal": "John <mark>will stay</mark> with his sister <mark>until</mark> he ______ an apartment.", "masked": "John <mark>will stay</mark> with his sister <mark>until</mark> he ______ an <span class='mask'>█████████</span>.", "options": ["(A) will find", "(B) would find", "(C) finds", "(D) found"], "ans": "(C) finds", "steps": ["Step 1：就算 apartment 不會看！前面有 <mark>will stay</mark>，空格緊跟在 <mark>until</mark> 後面。", "Step 2：時間子句禁放 will → 刪 (A)(B)，刪過去式 (D)。", "Step 3：主詞 he 三單加 s → 秒選 <strong>(C) finds</strong>！"]}, {"year": "114 年會考 Q18", "normal": "<mark>Before</mark> she ______ about it, you <mark>should tell</mark> Daphne you broke her favorite cup.", "masked": "<mark>Before</mark> she ______ about it, you <mark>should tell</mark> Daphne you <span class='mask'>█████</span> her <span class='mask'>████████</span> cup.", "options": ["(A) asks", "(B) asked", "(C) was asking", "(D) will ask"], "ans": "(A) asks", "steps": ["Step 1：空格緊跟在 <mark>Before</mark> 後面，另一句有 <mark>should tell</mark>（表未來建議）。", "Step 2：禁放 will（刪 D）、刪過去區（刪 B、C）→ 秒選現在簡單式 <strong>(A) asks</strong>！"]}, {"year": "112 年會考 Q14", "normal": "<mark>If</mark> we <mark>play</mark> some interesting games in class, <mark>there</mark> ______ more fun in learning English.", "masked": "<mark>If</mark> we <mark>play</mark> some <span class='mask'>██████████</span> games in class, <mark>there</mark> ______ more fun in learning English.", "options": ["(A) are", "(B) has", "(C) will be", "(D) will have"], "ans": "(C) will be", "steps": ["Step 1：看到 <mark>there ___</mark> → 立刻把違法選項 (B) has、(D) will have 畫大叉叉！", "Step 2：空格在主句（不在 If 後面），且 If 子句用現在式 <mark>play</mark> → 主句選未來式 <strong>(C) will be</strong>！"]}]}, {"id": 4, "shortTitle": "代名詞與數量", "title": "單元 4：代名詞與不定代名詞（算數學＋看位置）", "stars": "★★★★★", "count": "10 年 16 題（排名第二！）", "optionLook": "四個都是短字：one / another / the other / both / all / few / it / mine / myself", "situation": ["幾乎年年考 1–2 題！分成兩種超好解的題型：", "<strong>① 算數學型</strong>（<code>both / all / few / another / the other / one</code>）：只要抓出題目裡的<strong>數字</strong>就能選！", "<strong>② 位置配對型</strong>（<code>mine / myself / it / her</code>）：看空格後面有沒有名詞、前面是不是 <code>by</code>。"], "sop": ["<strong>算數學找總數</strong>：<br>• 總數 = 2（<code>two / one hand</code> 人有兩手）→「兩者都」選 <code>Both</code>。<br>• 總數講明、扣完剩最後 1 個（如 3 − 2 = 1）→ 必加 the，選 <code>the other</code>！<br>• 沒講總數，泛指「又來一個」→ 選 <code>another</code>。<br>• 看到 <code>except（除了）</code> → 前面配 <code>All</code>；看到 <code>only（只有少數）</code> → 配 <code>Few</code>。", "<strong>看位置判所有格／反身</strong>：<br>• 看到 <code>by ___</code> → 選反身代名詞（<code>myself / himself / herself</code>）。<br>• 空格後面<strong>沒有名詞</strong>，卻要表「我的（東西/人）」→ 選 <code>mine</code>（108, 113, 114 連考三次！不可選 my）。", "<strong>判 it / one / them</strong>：指前面「一件事／動作（V-ing）」→ 永遠用 <code>it</code>；指「同類隨便其中一個」→ 用 <code>one</code>。"], "trap": "⚠️ 千萬別把 <code>another</code> 跟 <code>the other</code> 搞混！記住：<strong>題目有講總數、而且扣完只剩最後一個（例如 three... Two...），一定要選有 the 的 <code>the other</code>！</strong>", "examples": [{"year": "114 年會考 Q8", "normal": "Mr. and Mrs. Wu have <mark>three</mark> daughters. <mark>Two</mark> are in high school, and ______ <mark>is</mark> in elementary school.", "masked": "Mr. and Mrs. Wu have <mark>three</mark> <span class='mask'>█████████</span>. <mark>Two</mark> are in high school, and ______ <mark>is</mark> in elementary school.", "options": ["(A) each", "(B) the other", "(C) the one", "(D) the next"], "ans": "(B) the other", "steps": ["Step 1：算數學！總數 <mark>three (3)</mark> − <mark>Two (2)</mark> = 剩下最後那 <strong>1</strong> 個！", "Step 2：後面動詞也是單數 <mark>is</mark> → 看到「限定剩最後一個」，秒選 <strong>(B) the other</strong>！"]}, {"year": "113 年會考 Q20", "normal": "I want to find <mark>another</mark> dentist because ______ <mark>pulled out</mark> a good tooth last time I went to him.", "masked": "I want to find <mark>another</mark> <span class='mask'>███████</span> because ______ <mark>pulled out</mark> a good tooth last time I went to him.", "options": ["(A) I", "(B) me", "(C) mine", "(D) myself"], "ans": "(C) mine", "steps": ["Step 1：空格在 <code>because</code> 後面當主詞，後面直接接動詞 <mark>pulled out</mark>（沒接名詞）。", "Step 2：me 不能當主詞（刪 B）；不是「我自己拔掉好牙」（刪 A、D）→ 選 <strong>(C) mine</strong>（= my dentist 我的那位）！"]}, {"year": "114 年會考 Q14", "normal": "I guess the rainwater has come in from the kitchen. See? ______ of the windows are closed <mark>except</mark> the one in the kitchen.", "masked": "I guess the <span class='mask'>█████████</span> has come in from the kitchen. See? ______ of the windows are closed <mark>except</mark> the one in the kitchen.", "options": ["(A) All", "(B) Both", "(C) Most", "(D) Some"], "ans": "(A) All", "steps": ["Step 1：眼睛掃到超級暗號 <mark>except the one（除了那一扇以外）</mark>！", "Step 2：「除了某一個以外，通通都關了」→ 1 秒鎖定 <strong>(A) All</strong>！"]}]}, {"id": 5, "shortTitle": "連接詞與轉承語", "title": "單元 5：連接詞與轉承語（正負符號盲解法）", "stars": "★★★★★", "count": "10 年 12 題（排名第三！）", "optionLook": "四個都是連接詞（but / so / or / and / although / because）或轉承語（For example / Also / In fact）", "situation": ["<strong>完全不用把整句翻成中文！</strong>只要抓出前後句的「正（＋）／負（－）情緒方向」，90% 的連接詞題直接秒殺！", "克漏字幾乎年年考 1 題轉承語，尤其最愛考 <code>For example</code>（後面會列舉例子）。"], "sop": ["<strong>先看是不是「祈使句（Don't... / 動詞開頭）, ___ 壞事」</strong>：看到這個長相 → 99% 選 <code>or（否則）</code>！", "<strong>貼上「正負符號（＋／－）」</strong>：<br>• 看到 <code>not / n't / never / no / couldn't / didn't / bad / problem</code> → 標記 <strong>（－）</strong>。<br>• <strong>一邊（＋）、一邊（－）</strong> → 轉折！選 <code>but</code>（句中）或 <code>although</code>（句首/句中）。<br>• <strong>兩邊同號（＋＋ 或 －－）</strong> → 因果順接！選 <code>so / because / and</code>。", "<strong>克漏字轉承語看後面長相</strong>：後面出現雙引號列舉 <code>\"eye,\" \"Bob\"</code> 或分號 <code>;</code> 舉好幾個例子 → 秒選 <code>For example</code>！"], "trap": "⚠️ 英文裡 <code>Although</code> 和 <code>but</code> 是死對頭，<strong>絕對不能同時出現在同一個句子裡</strong>！看到前面已經有 Although，後面就絕不能選 but。", "examples": [{"year": "113 年會考 Q14", "normal": "Patty <mark>spent several days planning</mark> to invite Charlie to dinner, ______ she <mark>couldn't</mark> say a word when they met.", "masked": "Patty <mark>spent several days planning</mark> to <span class='mask'>██████</span> Charlie to dinner, ______ she <mark>couldn't</mark> say a word when they met.", "options": ["(A) but", "(B) if", "(C) or", "(D) so"], "ans": "(A) but", "steps": ["Step 1：前半句 <mark>spent several days planning</mark>（花好幾天準備 → <strong>＋</strong>）。", "Step 2：後半句看到否定詞 <mark>couldn't</mark>（說不出話 → <strong>－</strong>）。", "Step 3：一正一反 → 轉折！1 秒鎖定 <strong>(A) but</strong>！"]}, {"year": "114 年會考 Q15", "normal": "______ machines <mark>have been used</mark> to pick fruits for a long time, they <mark>were not used</mark> on strawberry farms until several years ago.", "masked": "______ <span class='mask'>████████</span> <mark>have been used</mark> to pick fruits for a long time, they <mark>were not used</mark> on <span class='mask'>██████████</span> farms until several years ago.", "options": ["(A) Although", "(B) Because", "(C) Before", "(D) If"], "ans": "(A) Although", "steps": ["Step 1：前半句 <mark>have been used</mark>（有被使用 → <strong>＋</strong>）。", "Step 2：後半句 <mark>were not used</mark>（沒有被使用 → <strong>－</strong>）。", "Step 3：一正一反、空格在句首 → 秒選讓步轉折 <strong>(A) Although</strong>！"]}, {"year": "112 年會考 Q9", "normal": "<mark>Don't go away</mark> when you're cooking, ______ the food might <mark>burn</mark>.", "masked": "<mark>Don't go away</mark> when you're cooking, ______ the food might <span class='mask'>████</span>.", "options": ["(A) but", "(B) if", "(C) or", "(D) so"], "ans": "(C) or", "steps": ["Step 1：眼睛看到句首祈使句 <mark>Don't go away</mark>，中間逗號隔開。", "Step 2：「不要做某事，<strong>否則</strong>會出事」→ 祈使句黃金搭檔 <strong>(C) or</strong>！"]}]}, {"id": 6, "shortTitle": "被動語態", "title": "單元 6：被動語態（be + p.p.）", "stars": "★★★★☆", "count": "10 年 6 題（近四年連考！）", "optionLook": "同一個動詞的主動與「be + p.p.」被動混搭（如 shares / share / is shared / are shared）", "situation": ["當主詞是「東西／事情」（不會自己做動作），或是動作「被某人／某物做（by...）」，就必須用被動語態 <code>be + p.p.</code>！", "111、112、113、114 年連續四年都有出題，非常穩定。"], "sop": ["<strong>先掃描超級明牌 <code>by</code></strong>：空格後面出現 <code>by + 人/動物/物</code> → 幾乎 100% 選被動 <code>be + p.p.</code>！", "<strong>沒看到 by？抓主詞問「它是人還是東西？」</strong>：先把介系詞片語括號遮掉，看主詞能不能自己做這個動作（例如：家事不能自己分擔、耳朵不能自己咬、衣服不會自己吹走 → 選被動！）。", "<strong>檢查「被動三件套」</strong>：① 一定要有 <code>be 動詞</code>（不能只留單獨一個 p.p.）；② 檢查時態（現在 vs. 過去）；③ 不可數名詞（如 <code>housework / news / weather</code>）永遠配單數 <code>is / was</code>！"], "trap": "⚠️ <strong>114 Q19 進階陷阱</strong>：<code>fall（掉落）/ happen（發生）/ appear（出現）/ die（死）</code> 沒有被動語態！所以衣服「被吹走（were blown away）」是被動，但「掉進池塘（and fell）」是主動過去式！", "examples": [{"year": "112 年會考 Q13", "normal": "Doraemon, a blue Japanese robot cat, has hated mice <mark>since</mark> his ears ______ <mark>by</mark> a mouse.", "masked": "Doraemon, a blue Japanese <span class='mask'>█████</span> cat, has hated <span class='mask'>████</span> <mark>since</mark> his ears ______ <mark>by</mark> a mouse.", "options": ["(A) bit", "(B) bite", "(C) were bitten", "(D) have bitten"], "ans": "(C) were bitten", "steps": ["Step 1：空格後面直接貼著超大明牌 <mark>by a mouse</mark>（被老鼠……）！", "Step 2：檢查四個選項，<strong>只有 (C) were bitten 是「be + p.p.」被動長相</strong>！", "Step 3：連前面單字都不用翻，1 秒秒殺 <strong>(C) were bitten</strong>！"]}, {"year": "113 年會考 Q19", "normal": "<mark>The housework</mark> (in Mr. and Mrs. Wang's family) ______ between them and their kids.", "masked": "<mark>The housework</mark> (<span class='mask'>in Mr. and Mrs. Wang's family</span>) ______ between them and their kids.", "options": ["(A) is shared", "(B) are shared", "(C) shares", "(D) share"], "ans": "(A) is shared", "steps": ["Step 1：括號遮掉介系詞片語 <code>(in Mr. and Mrs. Wang's family)</code>，主詞是 <mark>The housework</mark>（家事）。", "Step 2：家事是東西，不會自己「分擔」，一定是「被分擔」→ 刪主動 (C)(D)。", "Step 3：<code>housework</code> 沒加 s（不可數單數）→ 配 <code>is</code>，秒選 <strong>(A) is shared</strong>！"]}]}, {"id": 7, "shortTitle": "關代與找動詞", "title": "單元 7：關係代名詞（who/that）與「括號找真正動詞」", "stars": "★★★★☆", "count": "10 年 6 題（甩開 C 級關鍵！）", "optionLook": "選項混有 who / that / which，或是把動詞變成 V原 / V-ing / to V / and V", "situation": ["這是弱底學生最容易看暈的長句子題，但其實只要學會一個鐵律就秒殺：", "<strong>【英文鐵律】一句話在沒有連接詞（and/but/because...）的情況下，只能有「1 個真正的主要動詞」！</strong>"], "sop": ["<strong>先數題目裡「已經有幾個真正動詞」</strong>（注意：<code>to V</code> 和 <code>V-ing</code> 都<strong>不是</strong>真正動詞！）。", "<strong>情況 A：題目已經有 1 個主要動詞了</strong>（例如後面已經有 <code>should ask</code>、<code>was Kate</code>）：<br>→ 絕對不能直接再塞一個動詞！必須靠 <code>who / that / which</code> 引導子句來多帶一個動詞。<br>→ <strong>必殺去重</strong>：寫了 <code>who</code> 就絕對不能再多寫 <code>he / she / they</code>（看到 <code>who they want</code> 直接畫叉！）。", "<strong>情況 B：主詞後面夾著一段修飾語，整句還沒有主要動詞</strong>：<br>→ 用括號把中間的 <code>(Nick made)</code> 或 <code>(that just came out)</code> 遮掉！<br>→ 剩下的主詞缺 1 個真正動詞，把 <code>to V / V-ing / which V / and V</code> 全部刪光！"], "trap": "⚠️ 會考超愛放「重複主詞」干擾選項，例如 <code>(C) who they want</code>（113 Q12）、<code>(B) she answered</code>（115 Q11）、<code>(C) the one she</code>（112 Q19）——記住：<strong>關代 who 本身就已經是主詞，後面直接接動詞，絕不能再多塞 he/she/they！</strong>", "examples": [{"year": "113 年會考 Q12", "normal": "<mark>Students</mark> ______ to go on the school trip <mark>should ask</mark> their parents first.", "masked": "<mark>Students</mark> ______ to go on the <span class='mask'>██████</span> trip <mark>should ask</mark> their parents first.", "options": ["(A) who want", "(B) want", "(C) who they want", "(D) what they want"], "ans": "(A) who want", "steps": ["Step 1：數動詞！後面已經有主要動詞 <mark>should ask</mark>（to go 不是真正動詞）。", "Step 2：不能直接放第二個動詞（刪 B）；who 跟 they 重複主詞（刪 C）；Students 是人不能用 what（刪 D）。", "Step 3：1 秒鎖定 <strong>(A) who want</strong>！"]}, {"year": "115 年會考 Q11", "normal": "I thought <mark>the girl</mark> ______ <mark>was</mark> Kate, but it was her sister, Candy.", "masked": "I thought <mark>the girl</mark> ______ <mark>was</mark> Kate, but it was her sister, Candy.", "options": ["(A) answered the phone", "(B) she answered the phone", "(C) who answered the phone", "(D) and answered the phone"], "ans": "(C) who answered the phone", "steps": ["Step 1：數動詞！<code>the girl</code> 後面已經有主要動詞 <mark>was</mark>！", "Step 2：修飾人（the girl）且帶出另一個動作，一定要用 <code>who + 動詞</code>！", "Step 3：(A)(B) 都缺關代、(D) and 不能夾在主詞與動詞中間 → 秒選 <strong>(C) who answered the phone</strong>！"]}, {"year": "106 年會考 Q13", "normal": "<mark>All the excuses</mark> (Nick made) ______ a lot about how much he hates to do the job.", "masked": "<mark>All the <span class='mask'>███████</span></mark> (Nick made) ______ a lot about how much he hates to do the job.", "options": ["(A) say", "(B) saying", "(C) which say", "(D) to say"], "ans": "(A) say", "steps": ["Step 1：括號消去法！把 <code>(Nick made)</code> 遮掉，剩下 <code>All the ████ ___ a lot.</code>。", "Step 2：句子缺一個<strong>真正主要動詞</strong>！刪掉不是動詞的 (B) saying、(D) to say，也刪掉多餘關代 (C) which say。", "Step 3：就算 excuses 完全不認識，依然秒殺 <strong>(A) say</strong>！"]}]}, {"id": 8, "shortTitle": "助動詞與問句", "title": "單元 8：助動詞替代、附和句與附加問句", "stars": "★★★★☆", "count": "110–115 近年狂出！", "optionLook": "四個都是小幫手字：am / is / are / do / does / did / have / will，或 can it / is it", "situation": ["近幾年（110, 113, 114, 115 年）會考超愛考這種「不想重複寫同一個動詞」的精簡句型！", "核心口訣只有三個字：<strong>「照鏡子！」</strong>前面用哪一家族的動詞，後面就照抄哪一家族！"], "sop": ["<strong>往回找前面那個動詞是哪一家族</strong>：<br>• <strong>be 動詞家族</strong>（am/is/are/was/were）→ 後面選 <code>be 動詞</code>！<br>• <strong>情態助動詞家族</strong>（can/will/should/must）→ 後面照抄 <code>can/will/should</code>！<br>• <strong>一般動詞家族</strong>（likes/laughs/keep）→ 後面一定要派 <code>do / does / did</code> 上場！", "<strong>核對「現在／過去／未來」與「空格旁的主詞單複數」</strong>：<br>• 附和句 <code>and so ___ I</code> / <code>neither ___ his wife</code> 要配合<strong>後面那個主詞</strong>的單複數！<br>• 講「還沒做，但等一下會做」→ 選未來 <code>will</code>。", "<strong>看到逗號＋問號 <code>, ___?</code>（附加問句，115 Q8）</strong>：<br>• <strong>前肯後否、前否後肯</strong>（看到 <code>can't</code> → 後面必選肯定 <code>can</code>）。<br>• 句首是動名詞 <code>V-ing...</code>（一件事）→ 代名詞永遠用單數 <code>it</code>！"], "trap": "⚠️ 115 Q8 超級陷阱：<code>Having three cups of coffee a day can't be bad..., ___?</code> 很多學生看到 <code>three cups</code> 就誤選 <code>they</code>！記住：<strong>主詞是開頭的 <code>Having...</code>（這件事），所以代名詞一定要選 <code>it</code>！</strong>", "examples": [{"year": "113 年會考 Q7", "normal": "Lora <mark>likes</mark> to eat bananas that are already a little brown on the outside, <mark>and so</mark> ______ <mark>I</mark>.", "masked": "Lora <mark>likes</mark> to eat <span class='mask'>███████</span> that are already a little brown on the outside, <mark>and so</mark> ______ <mark>I</mark>.", "options": ["(A) am", "(B) do", "(C) have", "(D) will"], "ans": "(B) do", "steps": ["Step 1：看到 <mark>and so ___ I</mark>（我也一樣）→ 啟動「照鏡子」SOP！", "Step 2：回頭看 Lora 的動詞是 <mark>likes</mark>（一般動詞、現在式）→ 派 <code>do/does</code> 家族出場。", "Step 3：配合主詞 <mark>I</mark> → 1 秒選 <strong>(B) do</strong>！"]}, {"year": "115 年會考 Q8", "normal": "<mark>Having</mark> three cups of coffee a day <mark>can't</mark> be bad for our health, ______?", "masked": "<mark>Having</mark> three cups of coffee a day <mark>can't</mark> be bad for our <span class='mask'>██████</span>, ______?", "options": ["(A) can it", "(B) can they", "(C) is it", "(D) are they"], "ans": "(A) can it", "steps": ["Step 1：看到逗號＋問號 → 附加問句！照鏡子找助動詞 <mark>can't</mark>（否定）→ 後面必選肯定 <code>can</code>（刪 C、D）。", "Step 2：抓真正主詞：開頭是 <mark>Having...</mark>（動名詞 = 一件事）→ 必用單數 <code>it</code>（刪 B）。", "Step 3：1 秒鎖定 <strong>(A) can it</strong>！"]}, {"year": "114 年會考 Q17", "normal": "Jane's parents <mark>are</mark> always happy to see their grandchildren, but <mark>mine</mark> ______ less so when I visit them with my kids.", "masked": "Jane's parents <mark>are</mark> always happy to see their <span class='mask'>█████████████</span>, but <mark>mine</mark> ______ less so when I visit them with my kids.", "options": ["(A) is", "(B) are", "(C) do", "(D) does"], "ans": "(B) are", "steps": ["Step 1：照鏡子！前面動詞是 <mark>are</mark>（be 動詞家族）→ 刪掉一般動詞家族 (C)(D)！", "Step 2：<mark>mine</mark> = my parents（父母是複數！）→ 配複數 be 動詞 <strong>(B) are</strong>！"]}]}, {"id": 9, "shortTitle": "不定詞/動名詞/感官", "title": "單元 9：不定詞、動名詞與感官動詞（四大秒殺公式）", "stars": "★★★★☆", "count": "10 年 6 題（只看空格前 2 字！）", "optionLook": "同一個動詞的 V原 / to V / V-ing / V-ed 四選一", "situation": ["這是全英文最像「數學公式」的一單元！<strong>完全不用翻譯整句，只要盯著空格正前方那個「老大」</strong>，直接套 4 個公式就能 1 秒出答案！"], "sop": ["<strong>公式 1（花時間）</strong>：看到 <code>It takes / took + 人 + 時間 + ___</code> → 無腦選 <code>to V</code>！（107 Q10、111 Q8 一模一樣考兩次！）", "<strong>公式 2（享受/練習/介系詞）</strong>：看到 <code>enjoy / finish / practice / keep</code> 或介系詞（in/on/at/of/for/about/by/without）→ 無腦選 <code>V-ing</code>！（114 Q4）", "<strong>公式 3（動名詞當主詞）</strong>：句首 <code>V-ing ... ___</code> → 把整件事當單數，動詞選 <code>is / was / V-s</code>！（108 Q3）<br><strong>公式 4（感官動詞）</strong>：<code>see / watch / hear / notice + 人/物 + ___</code> → 只接 <code>V原</code> 或 <code>V-ing</code>（絕不接 to V 或過去式 -ed！）（111 Q16、112 Q4）"], "trap": "⚠️ 感官動詞最常見錯誤：看到前面是過去式 <code>watched</code>，就誤把後面也選成過去式 <code>danced</code>！記住：<strong>感官動詞後面的動詞「絕不能加 -ed，也不能加 to」！</strong>", "examples": [{"year": "111 年會考 Q8", "normal": "Although <mark>it took me lots of time</mark> ______ a big meal for ten people, I was happy that everyone enjoyed it.", "masked": "Although <mark>it took me lots of time</mark> ______ a big <span class='mask'>████</span> for ten people, I was happy...", "options": ["(A) prepare", "(B) to prepare", "(C) preparing", "(D) prepared"], "ans": "(B) to prepare", "steps": ["Step 1：眼睛掃到 <mark>it took me lots of time</mark>！", "Step 2：直接套公式 1（<code>It took + 人 + 時間 + to V</code>）→ 1 秒秒殺 <strong>(B) to prepare</strong>！"]}, {"year": "114 年會考 Q4", "normal": "Cindy <mark>enjoys</mark> ______ her dad read stories to her before bed.", "masked": "Cindy <mark>enjoys</mark> ______ her dad read <span class='mask'>███████</span> to her before bed.", "options": ["(A) to listen to", "(B) listening to", "(C) listen to", "(D) listens to"], "ans": "(B) listening to", "steps": ["Step 1：只看空格正前方 1 個字：<mark>enjoys</mark>！", "Step 2：套公式 2（<code>enjoy + V-ing</code>）→ 1 秒秒殺 <strong>(B) listening to</strong>！"]}, {"year": "112 年會考 Q4", "normal": "People got very excited when they <mark>watched Ms. Smith</mark> ______ at the party.", "masked": "People got very <span class='mask'>███████</span> when they <mark>watched Ms. Smith</mark> ______ at the party.", "options": ["(A) danced", "(B) dancing", "(C) has danced", "(D) to dance"], "ans": "(B) dancing", "steps": ["Step 1：看到空格前是感官動詞 <mark>watched + 人 (Ms. Smith)</mark>。", "Step 2：感官動詞後面只能接「原形」或「V-ing」，四個選項只有 <strong>(B) dancing</strong> 合格！"]}]}, {"id": 10, "shortTitle": "疑問詞/祈使/最高級", "title": "單元 10：疑問詞、祈使句、平行結構、介系詞與最高級", "stars": "★★★★☆", "count": "10 年 20 題（超好拿分大禮包！）", "optionLook": "wh- 疑問詞（why/how/when）、原形動詞祈使句、and 平行、the + 最高級、常用介系詞", "situation": ["這四個都是「學 5 分鐘就能拿分」的短小送分題，合起來十年考了整整 20 題！考場遇到等於白送分數。"], "sop": ["<strong>疑問詞（why/how/when/where）</strong>：看<strong>答句或下一句線索</strong>！出現時間（next week）→ <code>when</code>；出現原因／吵架／reason → <code>why</code>；出現做法／<code>feel about</code> → <code>how</code>。", "<strong>祈使句（0 單字秒殺王）</strong>：空格在句首、<code>If ..., ___</code>（逗號後沒主詞）或 <code>..., so ___</code>（so 後沒主詞）→ <strong>直接選原形動詞</strong>（絕不能加 and、to、-s、-ing！）。", "<strong>平行結構 & 最高級 & 介系詞</strong>：<br>• <code>and</code> 像天平：左邊 <code>to make</code> → 右邊原形 <code>visit</code>。<br>• 看到 <code>of the + 複數</code> → 選 <code>the + 最高級（-est / most / least）</code>。<br>• 必背 5 介系詞：<code>with（有著特徵）</code>、<code>except（除了）</code>、<code>between（兩者之間）</code>、<code>above（在…之上）</code>、<code>like this（像這樣）</code>。"], "trap": "⚠️ 祈使句 <code>If ..., call this number</code> 最常讓人中招的選項是 <code>(C) and call</code>！記住：<strong>句子開頭已經有連接詞 If，中間就絕對不能再多加 and！</strong>", "examples": [{"year": "110 年會考 Q9", "normal": "<mark>If</mark> you're interested in our business plan, ______ this number and ask for Ms. Lee.", "masked": "<mark>If</mark> you're <span class='mask'>██████████</span> in our <span class='mask'>████████</span> plan, ______ this number and ask for Ms. Lee.", "options": ["(A) calling", "(B) call", "(C) and call", "(D) to call"], "ans": "(B) call", "steps": ["Step 1：看到 <mark>If ..., ______</mark>，逗號後面沒有主詞 → 這是祈使句！", "Step 2：祈使句只能用原形動詞，且前面已有 If 不能再加 and（刪 C）→ 秒選 <strong>(B) call</strong>！"]}, {"year": "114 年會考 Q11", "normal": "Jo won't be happy if you're late for his party tonight, <mark>so</mark> ______ sure that you arrive on time.", "masked": "Jo won't be happy if you're late for his party tonight, <mark>so</mark> ______ sure that you <span class='mask'>██████</span> on time.", "options": ["(A) make", "(B) makes", "(C) to make", "(D) is making"], "ans": "(A) make", "steps": ["Step 1：看到 <mark>so ______</mark> 後面沒有主詞 → 祈使句提醒對方！", "Step 2：直接選原形動詞 <strong>(A) make</strong>（make sure 確保）！"]}, {"year": "111 年會考 Q10", "normal": "Bob is ______ <mark>of the boys</mark> in the family. He never does any housework. His brothers at least take out the garbage sometimes.", "masked": "Bob is ______ <mark>of the boys</mark> in the family. He never does any <span class='mask'>█████████</span>.", "options": ["(A) lazier", "(B) the lazy", "(C) the lazier", "(D) the laziest"], "ans": "(D) the laziest", "steps": ["Step 1：眼睛掃到最高級暗號 <mark>of the boys in the family</mark>（在所有男生之中）。", "Step 2：三者以上比較必用「the + 最高級」→ 秒選 <strong>(D) the laziest</strong>！"]}]}], "questions": [{"id": 1, "section": "unit", "unit": 1, "stem": "Be quiet! Your little brother ______ in the bedroom. Don't wake him up.", "options": ["slept", "sleeps", "is sleeping", "was sleeping"], "ans": 2, "hint": "看句首的 Be quiet!（安靜！）和 Don't（現在區）。", "explain": "① 時態題。② 暗號：句首 Be quiet!（正在發生）與 Don't（現在區）。③ 鎖定現在進行式 (C) is sleeping。"}, {"id": 2, "section": "unit", "unit": 1, "stem": "When the lights suddenly went out last night, my mom ______ a shower in the bathroom.", "options": ["takes", "took", "has taken", "was taking"], "ans": 3, "hint": "看到 When + 過去式 (went out last night)，某事突然發生時正在做什麼？", "explain": "① 時態題。② 暗號：When ... went out last night（過去某瞬間動作）。③ 當時媽媽正在洗澡 → 過去進行式 (D) was taking。"}, {"id": 3, "section": "unit", "unit": 1, "stem": "Hurry up! The train ______ in five minutes, and we haven't bought our tickets yet.", "options": ["leaves", "is leaving", "left", "was leaving"], "ans": 1, "hint": "Hurry up! + in five minutes（五分鐘後即將開走！）。", "explain": "① 時態題。② 暗號：Hurry up! + in five minutes，用現在進行式表「即將發生」（對應 112 Q12 / 114 Q10）。③ 選 (B) is leaving。"}, {"id": 4, "section": "unit", "unit": 2, "stem": "Aunt Mary ______ in Japan since she got married ten years ago.", "options": ["lived", "lives", "has lived", "will live"], "ans": 2, "hint": "找鐵招牌：since + 過去式 (got married)！", "explain": "① 時態題。② 暗號：since + 過去式，現在完成式鐵招牌！③ 選 (C) has lived。"}, {"id": 5, "section": "unit", "unit": 2, "stem": "Kevin ______ the piano for five years before he entered junior high school. Now he plays basketball instead.", "options": ["has played", "plays", "played", "is playing"], "ans": 2, "hint": "⚠️ 小心陷阱！雖然有 for five years，但看看後面 before he entered... 和 Now he plays basketball instead！", "explain": "① 時態陷阱題！② 雖有 for five years，但後面有 before he entered（過去式）且現在改打籃球了（已結束！）。③ 必須選過去簡單式 (C) played（對應 112 Q20）。"}, {"id": 6, "section": "unit", "unit": 2, "stem": "In my grandfather's young days, people ______ letters by hand because there were no cellphones at that time.", "options": ["write", "have written", "used to write", "are writing"], "ans": 2, "hint": "看到 In my grandfather's young days 和 at that time（以前的習慣）。", "explain": "① 時態題。② 暗號：In my grandfather's young days + at that time（過去習慣、今昔對比）。③ 選 (C) used to write（對應 108 Q13）。"}, {"id": 7, "section": "unit", "unit": 3, "stem": "We will wait at the bus stop until the rain ______.", "options": ["stops", "stopped", "will stop", "has stopped"], "ans": 0, "hint": "前面有 will wait，空格緊跟在 until 後面！還記得禁藥口訣嗎？", "explain": "① 時間副詞子句。② 暗號：前面有 will wait，空格緊跟在 until 後面 → 禁放 will，改用現在簡單式！③ 主詞 the rain 單數加 s → (A) stops（對應 113 Q11）。"}, {"id": 8, "section": "unit", "unit": 3, "stem": "Before you ______ the classroom, please make sure all the windows are closed.", "options": ["will leave", "left", "leave", "are leaving"], "ans": 2, "hint": "空格緊跟在 Before 後面，後面是祈使句 please make sure。", "explain": "① 時間副詞子句。② 暗號：Before 後面禁放 will，用現在簡單式代替未來！③ 主詞 you 接原形 → (C) leave（對應 114 Q18）。"}, {"id": 9, "section": "unit", "unit": 3, "stem": "If it doesn't rain tomorrow, there ______ a big outdoor concert in the city park.", "options": ["has", "will have", "is", "will be"], "ans": 3, "hint": "先殺掉「there + have/has」的違法選項！再看 If 現在式配主句什麼時態？", "explain": "① There is/are + If 條件句。② 先刪違法選項 (A) has、(B) will have！If 子句用現在式 doesn't rain，主句配未來式 → (D) will be（對應 112 Q14）。"}, {"id": 10, "section": "unit", "unit": 4, "stem": "Eric has two elder brothers. ______ of them are engineers in Taipei.", "options": ["All", "Both", "Each", "One"], "ans": 1, "hint": "算數學！抓出題目裡的數字 two！", "explain": "① 不定代名詞。② 數字暗號：two elder brothers（總數 = 2）且動詞是複數 are。③ 兩者都 → 秒選 (B) Both（對應 109 Q4）。"}, {"id": 11, "section": "unit", "unit": 4, "stem": "There are three boxes on the table. Two are filled with books, and ______ is empty.", "options": ["another", "other", "the other", "the others"], "ans": 2, "hint": "算數學：3 − 2 = 剩最後那 1 個！限定剩最後一個要加什麼字？", "explain": "① 不定代名詞。② 算數學：three - Two = 剩最後那 1 個，動詞是單數 is！③ 限定剩最後一個必加 the → (C) the other（對應 114 Q8）。"}, {"id": 12, "section": "unit", "unit": 4, "stem": "My phone battery died, so Lisa lent me ______ to call my parents.", "options": ["her", "hers", "she", "herself"], "ans": 1, "hint": "看空格後面有沒有名詞！沒有名詞卻要表示「她的（手機）」要選誰？", "explain": "① 所有格代名詞。② 空格後沒有名詞（後面是 to call），不能用形容詞性所有格 her → 選所有格代名詞 (B) hers（= her phone）。"}, {"id": 13, "section": "unit", "unit": 5, "stem": "Put on your coat before you go out, ______ you might catch a cold.", "options": ["and", "but", "or", "so"], "ans": 2, "hint": "前面是祈使句 Put on your coat，後面是壞事 catch a cold！", "explain": "① 連接詞。② 暗號：祈使句開頭＋逗號＋壞結果 →「祈使句, or（否則）」公式！③ 選 (C) or（對應 112 Q9）。"}, {"id": 14, "section": "unit", "unit": 5, "stem": "______ it was raining heavily outside, Leo still walked all the way to the library.", "options": ["Although", "Because", "If", "Until"], "ans": 0, "hint": "貼正負號：下大雨（－）vs. 依然走去圖書館（＋）！", "explain": "① 從屬連接詞。② 正負號：raining heavily（－）vs. still walked to the library（＋）一反一正且在句首。③ 選 (A) Although（對應 114 Q15）。"}, {"id": 15, "section": "unit", "unit": 5, "stem": "Judy tried very hard to fix the old bike by herself, ______ it still wouldn't move.", "options": ["so", "or", "if", "but"], "ans": 3, "hint": "貼正負號：tried very hard（努力 ＋）vs. wouldn't move（不動 －）！", "explain": "① 對等連接詞。② 正負號：一正一反，且在句中逗號後。③ 秒選轉折 (D) but（對應 113 Q14）。"}, {"id": 16, "section": "unit", "unit": 6, "stem": "This old wooden bridge ______ by local workers more than eighty years ago.", "options": ["built", "was built", "has built", "builds"], "ans": 1, "hint": "看到空格後面的超級明牌 by + 時間 ago！", "explain": "① 被動語態。② 暗號：by local workers（被建造）＋ eighty years ago（過去式）。③ 唯一過去被動 (B) was built（對應 112 Q13）。"}, {"id": 17, "section": "unit", "unit": 6, "stem": "The homework for today's English class ______ by every student before five o'clock.", "options": ["must finish", "must be finished", "finished", "finishing"], "ans": 1, "hint": "主詞 The homework 是東西，而且後面有 by every student！", "explain": "① 被動語態。② 暗號：主詞 The homework 不會自己完成＋ by every student → 助動詞被動 must be + p.p.。③ 選 (B) must be finished。"}, {"id": 18, "section": "unit", "unit": 6, "stem": "During the typhoon, several big trees in the park were blown down ______.", "options": ["and broke the fence", "and broken the fence", "broke the fence", "to break the fence"], "ans": 0, "hint": "⚠️ 114 Q19 同款！樹「被吹倒」，然後主動「壓斷了圍籬（the fence）」！還要注意要不要加連接詞 and？", "explain": "① 主被動平行結構。② 樹壓斷圍籬（後面有受詞 the fence）是「主動過去式 broke」，且需用 and 連接兩個過去式動詞 → (A) and broke the fence。"}, {"id": 19, "section": "unit", "unit": 7, "stem": "The man ______ next to our principal is my math teacher, Mr. Lin.", "options": ["stands", "is standing", "who is standing", "who he is standing"], "ans": 2, "hint": "先數動詞！後面已經有主要動詞 is 了！還要小心 who 跟 he 不能重複喔！", "explain": "① 關代子句。② 數動詞：後面已有主要動詞 is，不可直接放動詞（刪 A、B）；who 與 he 重複（刪 D）→ 選 (C) who is standing（對應 115 Q11）。"}, {"id": 20, "section": "unit", "unit": 7, "stem": "The cookies my sister baked last night ______ really delicious. Everyone ate two!", "options": ["taste", "tasted", "tasting", "to taste"], "ans": 1, "hint": "用括號把 (my sister baked last night) 遮掉！句子缺真正動詞，再看時態 ate！", "explain": "① 括號消去法找動詞。② 遮掉 (my sister baked last night)，主詞 The cookies 缺主要動詞（刪 C、D）；後面 ate 與 last night 是過去式 → 選 (B) tasted（對應 106 Q13）。"}, {"id": 21, "section": "unit", "unit": 7, "stem": "Anyone ______ to join the swimming club should write their name on this paper.", "options": ["wants", "who wants", "who they want", "wanting to"], "ans": 1, "hint": "後面已經有主要動詞 should write！記得不可重複主詞，也別重複 to！", "explain": "① 關代子句。② 後面已有主要動詞 should write（刪 A）；who 與 they 重複（刪 C）；wanting to 會跟後面的 to join 重複兩個 to（刪 D）→ 選 (B) who wants（對應 113 Q12）。"}, {"id": 22, "section": "unit", "unit": 8, "stem": "Jason seldom drinks coffee at night, and neither ______ his wife.", "options": ["is", "has", "does", "will"], "ans": 2, "hint": "啟動「照鏡子」SOP！前面的動詞 drinks 是哪一家族？後面主詞 his wife 是單數！", "explain": "① 否定附和句。② 照鏡子：前面是 drinks（一般動詞、現在式），主詞 his wife 是單數 → 派 (C) does 上場（對應 113 Q7）。"}, {"id": 23, "section": "unit", "unit": 8, "stem": "Watching too much TV before bed isn't good for your eyes, ______?", "options": ["is it", "isn't it", "are they", "aren't they"], "ans": 0, "hint": "附加問句：前面 isn't（否定）→ 後面要肯定！主詞 Watching... 是一件事（單數）！", "explain": "① 附加問句。② 前否 isn't → 後肯 is（刪 B、C、D）；動名詞 Watching... 當主詞用單數 it → 秒選 (A) is it（對應 115 Q8）。"}, {"id": 24, "section": "unit", "unit": 8, "stem": "Tom's parents are very strict about bedtime, but mine ______ not.", "options": ["do", "does", "is", "are"], "ans": 3, "hint": "照鏡子！前面用 are（be 動詞），mine 代表 my parents（複數）！", "explain": "① be 動詞替代。② 照鏡子：前面是 are（刪 do/does）；mine = my parents（複數）→ 選 (D) are（對應 114 Q17）。"}, {"id": 25, "section": "unit", "unit": 9, "stem": "It took the rescue team nearly five hours ______ the lost hiker in the mountains.", "options": ["find", "finding", "to find", "found"], "ans": 2, "hint": "只看前面 6 個字：It took + 人 + 時間 + ___！", "explain": "① 固定公式。② 暗號：It took + 人 + 時間 + to V → 1 秒選 (C) to find（對應 107 Q10 / 111 Q8）。"}, {"id": 26, "section": "unit", "unit": 9, "stem": "My little sister enjoys ______ cartoons with our dog on Saturday mornings.", "options": ["watch", "to watch", "watched", "watching"], "ans": 3, "hint": "只看空格前面 1 個字：enjoys！", "explain": "① 固定公式。② 暗號：enjoy + V-ing → 1 秒選 (D) watching（對應 114 Q4）。"}, {"id": 27, "section": "unit", "unit": 9, "stem": "On my way home, I saw a stray cat ______ across the busy street.", "options": ["running", "ran", "to run", "has run"], "ans": 0, "hint": "空格前是感官動詞 saw + 動物！感官動詞後絕不加 -ed 或 to！", "explain": "① 感官動詞。② saw + O + V原 / V-ing，四個選項只有 (A) running 合格（對應 112 Q4）。"}, {"id": 28, "section": "unit", "unit": 10, "stem": "If you have any questions about the trip, ______ Mr. Chen at extension 205.", "options": ["calling", "call", "and call", "to call"], "ans": 1, "hint": "If ..., ______ 逗號後沒主詞！記得前面有 If 絕對不能再加 and！", "explain": "① 祈使句。② If ..., + 原形動詞祈使句，不可加 and/to/-ing → 秒選 (B) call（對應 110 Q9）。"}, {"id": 29, "section": "unit", "unit": 10, "stem": "Amy: Do you know ______ the new museum will open?\nBen: Next Friday, I think.", "options": ["where", "why", "how", "when"], "ans": 3, "hint": "直接看 Ben 的回答：Next Friday（時間！）。", "explain": "① 名詞子句疑問詞。② 答句出現時間 Next Friday → 1 秒鎖定 (D) when（對應 107 Q9）。"}, {"id": 30, "section": "unit", "unit": 10, "stem": "Of all the students in Class 902, David is ______; he always makes everyone laugh.", "options": ["funnier", "the funnier", "the funniest", "funniest"], "ans": 2, "hint": "看到句首 Of all the students（全班全部人比較！）。", "explain": "① 形容詞最高級。② 暗號：Of all the students（三者以上）→ 必用 the + 最高級，選 (C) the funniest（對應 111 Q10）。"}, {"id": 31, "section": "masked", "unit": 1, "stem": "<mark>Listen!</mark> Someone ______ a <span class='mask'>████</span> in the next room.", "reveal": "Listen! Someone ______ a <strong>violin</strong> in the next room.", "options": ["played", "plays", "is playing", "will play"], "ans": 2, "hint": "句首出現超大暗號 Listen!（聽！）", "explain": "看到 Listen! → 代表此時此刻正在發生，就算 violin 被遮住，照樣 1 秒秒選 (C) is playing！"}, {"id": 32, "section": "masked", "unit": 2, "stem": "<mark>Since</mark> he moved to <span class='mask'>████</span> five years ago, Dr. Wang ______ more than 500 <span class='mask'>████</span>.", "reveal": "Since he moved to <strong>Tainan</strong> five years ago, Dr. Wang ______ more than 500 <strong>patients</strong>.", "options": ["treated", "has treated", "treats", "was treating"], "ans": 1, "hint": "看第一個字 Since + 過去式 (moved)！", "explain": "Since + 過去式是現在完成式鐵招牌，不用知道 patients 是什麼，秒選 (B) has treated！"}, {"id": 33, "section": "masked", "unit": 7, "stem": "The <span class='mask'>████████</span> (that she bought in <span class='mask'>████</span> last summer) ______ very <span class='mask'>████</span> now.", "reveal": "The <strong>painting</strong> (that she bought in <strong>Paris</strong> last summer) ______ very <strong>valuable</strong> now.", "options": ["being", "to be", "is", "which is"], "ans": 2, "hint": "括號已經幫你畫好了！把括號刪掉，剩下的句子缺什麼？", "explain": "把 (that she bought...) 遮掉，剩下 The ████ ___ very ████ now. 缺 1 個現在式主要動詞，直接刪掉 being / to be / which is → 選 (C) is！"}, {"id": 34, "section": "masked", "unit": 9, "stem": "<mark>It took</mark> the <span class='mask'>████████</span> three whole days ______ the broken <span class='mask'>████</span>.", "reveal": "It took the <strong>mechanic</strong> three whole days ______ the broken <strong>engine</strong>.", "options": ["fix", "fixing", "fixed", "to fix"], "ans": 3, "hint": "只看開頭兩個字 It took + 人 + 時間！", "explain": "公式 It took + 人 + 時間 + to V → 不用懂 mechanic 或 engine，秒選 (D) to fix！"}, {"id": 35, "section": "masked", "unit": 6, "stem": "The <span class='mask'>████████</span> <mark>was</mark> ______ <mark>by</mark> a famous <span class='mask'>████</span> in 1920.", "reveal": "The <strong>portrait</strong> was ______ by a famous <strong>artist</strong> in 1920.", "options": ["painting", "painted", "paints", "to paint"], "ans": 1, "hint": "看空格左右兩個鄰居：左邊 was，右邊 by！", "explain": "被動語態標準結構 was + p.p. + by → 秒選過去分詞 (B) painted！"}, {"id": 36, "section": "masked", "unit": 10, "stem": "<mark>If</mark> you feel <span class='mask'>████</span> after eating this <span class='mask'>████</span>, ______ a doctor right away.", "reveal": "If you feel <strong>dizzy</strong> after eating this <strong>mushroom</strong>, ______ a doctor right away.", "options": ["seeing", "to see", "see", "and see"], "ans": 2, "hint": "If ..., ______ 逗號後沒有主詞！而且前面已經有 If 喔！", "explain": "If 子句後接祈使句，只能用原形動詞，且絕不能多加 and → 秒選 (C) see！"}, {"id": 37, "section": "masked", "unit": 5, "stem": "______ the <span class='mask'>████</span> looks very <mark>nice (+)</mark>, it is <mark>not (-)</mark> <span class='mask'>████</span> enough to use.", "reveal": "______ the <strong>fabric</strong> looks very nice, it is not <strong>strong</strong> enough to use.", "options": ["Although", "Because", "Until", "If"], "ans": 0, "hint": "看正負號：前半句 nice（＋），後半句 not（－）！", "explain": "一正一反且空格在句首 → 讓步轉折 (A) Although！"}, {"id": 38, "section": "masked", "unit": 8, "stem": "<mark>Eating</mark> too many <span class='mask'>████</span> every day <mark>can't</mark> be good for <span class='mask'>████</span>, ______?", "reveal": "Eating too many <strong>desserts</strong> every day can't be good for <strong>health</strong>, ______?", "options": ["can they", "can it", "is it", "are they"], "ans": 1, "hint": "附加問句：前否 can't → 後肯 can；開頭 Eating... 是一件事，單數！", "explain": "照鏡子 can't → 肯定 can（刪 C、D）；主詞是動名詞 Eating...（單數事件）→ 用 it，秒選 (B) can it！"}, {"id": 39, "section": "masked", "unit": 4, "stem": "The <span class='mask'>████</span> has <mark>four</mark> <span class='mask'>████</span>. <mark>Three</mark> are <span class='mask'>████</span>, and ______ <mark>is</mark> <span class='mask'>████</span>.", "reveal": "The <strong>store</strong> has four <strong>branches</strong>. Three are <strong>open</strong>, and ______ is <strong>closed</strong>.", "options": ["another", "the other", "both", "all"], "ans": 1, "hint": "純算數學：4 − 3 = 剩最後那 1 個，且後面動詞是 is！", "explain": "總數 4 個，扣掉 3 個剩最後指定的那 1 個 → 必加 the，秒選 (B) the other！"}, {"id": 40, "section": "masked", "unit": 3, "stem": "Sam <mark>will</mark> stay in the <span class='mask'>████</span> <mark>until</mark> the <span class='mask'>████</span> ______ him to leave.", "reveal": "Sam will stay in the <strong>shelter</strong> until the <strong>officer</strong> ______ him to leave.", "options": ["will tell", "told", "tells", "was telling"], "ans": 2, "hint": "前面有 will，空格在 until 後面！禁藥口訣啟動！", "explain": "until 後面禁放 will（刪 A），且講未來不選過去式（刪 B、D），主詞單數加 s → 秒選 (C) tells！"}, {"id": 41, "section": "mock", "unit": 1, "stem": "I didn't answer your phone call at eight last night because I ______ my dog in the park at the time.", "options": ["walked", "was walking", "have walked", "walk"], "ans": 1, "hint": "看時間暗號：last night + at the time（就在那時候）！", "explain": "① 時態題。② 暗號：didn't / last night（過去區）+ at the time（正在進行）→ 過去進行式 (B) was walking。"}, {"id": 42, "section": "mock", "unit": 9, "stem": "Taking a short nap after lunch ______ students focus better in afternoon classes.", "options": ["help", "helps", "helping", "to help"], "ans": 1, "hint": "句首 Taking a short nap... 是動名詞當主詞（一件事 = 單數）！", "explain": "① 動名詞當主詞。② 句首 Taking... 是單數主詞，缺真正動詞（刪 C、D）且三單加 s → (B) helps。"}, {"id": 43, "section": "mock", "unit": 5, "stem": "Jenny wanted to buy that blue dress, ______ it was too expensive for her.", "options": ["because", "so", "but", "or"], "ans": 2, "hint": "正負號：想買（＋）vs. 太貴（－）！", "explain": "① 連接詞。② 一正一反 → 轉折 (C) but。"}, {"id": 44, "section": "mock", "unit": 2, "stem": "I can't tell you if the new restaurant is good because I ______ there yet.", "options": ["haven't been", "didn't go", "don't go", "won't go"], "ans": 0, "hint": "看句尾暗號 yet（到現在還沒）！", "explain": "① 時態題。② 暗號：can't tell you（現在）+ 句尾 yet（到現在還沒去過）→ 現在完成式否定 (A) haven't been（對應 113 Q15）。"}, {"id": 45, "section": "mock", "unit": 10, "stem": "All of the seats on the train were taken ______ the one near the door, so I sat there.", "options": ["between", "except", "with", "above"], "ans": 1, "hint": "前面說 All of the seats 都滿了，但我卻坐下了，代表「除了」門邊那張！", "explain": "① 介系詞。② 暗號：All ... except the one（除了那一個以外全部都…）→ 選 (B) except（對應 114 Q14）。"}, {"id": 46, "section": "mock", "unit": 8, "stem": "Mom: Have you cleaned your room yet?\nTim: Not yet, Mom, but I ______ after I finish my math homework.", "options": ["have", "did", "am", "will"], "ans": 3, "hint": "還沒做（Not yet），但寫完功課「將會」做！", "explain": "① 助動詞替代。② 還沒做、等一下要做 → 未來助動詞 (D) will（對應 107 Q8）。"}, {"id": 47, "section": "mock", "unit": 4, "stem": "The old man lived all by ______ in a small house near the lake, so his neighbors often visited him.", "options": ["him", "his", "himself", "he"], "ans": 2, "hint": "只看空格前面 1 個字：by！", "explain": "① 反身代名詞。② 暗號：by oneself（獨自一人），對照主詞 The old man → 選 (C) himself（對應 109 Q6）。"}, {"id": 48, "section": "mock", "unit": 7, "stem": "The girl ______ won first prize in the speech contest is my cousin, Emily.", "options": ["she", "which", "who", "what"], "ans": 2, "hint": "數動詞：後面已有 is；先行詞 The girl 是「人」！", "explain": "① 關係代名詞。② 後面已有主要動詞 is，修飾人（The girl）當主格 → 選 (C) who。"}, {"id": 49, "section": "mock", "unit": 8, "stem": "My brother loves playing online games for hours, and so ______ my classmates.", "options": ["are", "do", "does", "have"], "ans": 1, "hint": "照鏡子：前面是 loves（一般動詞），但小心後面主詞 my classmates 是複數！", "explain": "① 附和句。② 前面一般動詞 loves → 派 do/does；後面主詞 my classmates 是複數 → 選 (B) do（小心別誤選 does！）。"}, {"id": 50, "section": "mock", "unit": 6, "stem": "The classroom floor ______ every afternoon after school by the students on duty.", "options": ["sweeps", "is sweeping", "is swept", "swept"], "ans": 2, "hint": "找明牌 by the students + every afternoon（現在習慣）+ 單數主詞 floor！", "explain": "① 被動語態。② by the students（被掃）+ every afternoon（現在式）+ floor 單數 → (C) is swept。"}, {"id": 51, "section": "mock", "unit": 10, "stem": "We planned to visit the night market and ______ some local snacks there.", "options": ["try", "tried", "trying", "tries"], "ans": 0, "hint": "and 天平：左邊是 to visit（共用 to）！", "explain": "① 平行結構。② planned to visit ... and (to) try → 選原形 (A) try（對應 109 Q12）。"}, {"id": 52, "section": "mock", "unit": 10, "stem": "Lucy: Do you know ______ Peter looks so upset today?\nMark: He failed his science test this morning.", "options": ["when", "where", "how", "why"], "ans": 3, "hint": "看 Mark 的回答：他自然考不及格（這是在講原因！）。", "explain": "① 名詞子句疑問詞。② 答句給出原因 → 秒選 (D) why（對應 112 Q10）。"}, {"id": 53, "section": "mock", "unit": 4, "stem": "I need a pen to sign my name, but I forgot to bring mine. Could you lend me ______?", "options": ["it", "one", "another", "them"], "ans": 1, "hint": "前面說 a pen（隨便一支同類的筆，不是特定那一支）。", "explain": "① 不定代名詞。② 代替同類不特定單數名詞（隨便借我一支筆）→ 選 (B) one（it 是指特定同一支，對應 111 Q18）。"}, {"id": 54, "section": "mock", "unit": 2, "stem": "Grandpa ______ a farmer for thirty years before he moved to the city to live with us.", "options": ["has been", "is", "was", "will be"], "ans": 2, "hint": "⚠️ 超級陷阱！看到 for thirty years 別急著選 A，看後面的 before he moved！", "explain": "① 時態陷阱題。② 雖有 for thirty years，但後面有 before he moved（已經搬進城、結束當農夫了）→ 選過去簡單式 (C) was（對應 112 Q20）。"}, {"id": 55, "section": "mock", "unit": 5, "stem": "Look at the dark clouds in the sky! Take an umbrella with you, ______ you'll get wet on your way home.", "options": ["and", "but", "or", "so"], "ans": 2, "hint": "祈使句 Take an umbrella..., ______ + 壞結果 get wet！", "explain": "① 連接詞。② 「祈使句, or（否則）」公式 → 秒選 (C) or。"}, {"id": 56, "section": "cloze", "unit": 2, "stem": "克漏字 (56)：Max __(56)__ a very shy boy in elementary school.", "options": ["is", "has been", "used to be", "will be"], "ans": 2, "hint": "看時間 in elementary school（小學時期）＋下一段開頭 Things changed（後來變了）！", "explain": "① 過去習慣/狀態。② 小學時很害羞，後來改變了（今昔對比）→ (C) used to be（對應 106 Q34）。"}, {"id": 57, "section": "cloze", "unit": 5, "stem": "克漏字 (57)：Max was nervous, __(57)__ he decided to give it a try.", "options": ["because", "but", "if", "or"], "ans": 1, "hint": "正負號：nervous（緊張 －）vs. decided to give it a try（還是決定試試看 ＋）！", "explain": "① 連接詞。② 一反一正 → 轉折 (B) but。"}, {"id": 58, "section": "cloze", "unit": 1, "stem": "克漏字 (58)：When he stepped onto the stage, everyone in the hall __(58)__ quietly for the show to start.", "options": ["is waiting", "waits", "was waiting", "has waited"], "ans": 2, "hint": "看到 When + 過去式 (stepped)！當時每個人「正在」安靜等待（everyone 當單數）！", "explain": "① 過去進行式。② When he stepped（過去瞬間動作），禮堂裡每個人當時正在等 → (C) was waiting（everyone 是單數用 was）。"}, {"id": 59, "section": "cloze", "unit": 2, "stem": "克漏字 (59)：Ever since that day, Max __(59)__ much more confident.", "options": ["becomes", "became", "was becoming", "has become"], "ans": 3, "hint": "看句首超大鐵招牌：Ever since that day（自從那天起一直到現在）！", "explain": "① 現在完成式。② 暗號 Ever since that day → 必選現在完成式 (D) has become（對應 108 Q41）。"}, {"id": 60, "section": "cloze", "unit": 5, "stem": "克漏字 (60)：He now loves talking to people and making new friends. __(60)__, he even volunteered to host this year's school talent show!", "options": ["In fact", "However", "Until then", "At first"], "ans": 0, "hint": "前一句是正面（熱愛交朋友 ＋），這一句更進一步加強（甚至自願當主持人 ＋＋）！", "explain": "① 轉承語。② 兩句同方向且後句用 even（甚至）加強語氣 → 選 (A) In fact（事實上，對應 109 Q41）。"}], "studyPlan": [{"week": "第 1 週", "day": "第 1 次自學", "title": "熟悉「4 步驟盲解大法」＋ 單元 9、10（公式與祈使句）", "tip": "先從不用翻譯的秒殺公式開始，建立第一份成就感！"}, {"week": "第 1 週", "day": "第 2 次自學", "title": "單元 1：現在進行式 vs. 過去進行式", "tip": "練熟「分現在/過去區＋找 When / at the time」SOP。"}, {"week": "第 2 週", "day": "第 3 次自學", "title": "單元 2：過去簡單式 vs. 現在完成式 vs. used to", "tip": "特別記住「for + 一段時間但已結束」的會考大陷阱！"}, {"week": "第 2 週", "day": "第 4 次自學", "title": "單元 3：未來式與「條件／時間子句現在代未來」", "tip": "記住禁藥口訣：if / until / before 後面絕不放 will！"}, {"week": "第 3 週", "day": "第 5 次自學", "title": "單元 5：連接詞與轉承語（正負符號法）", "tip": "練習不翻整句，只貼（＋）（－）秒判 but / although。"}, {"week": "第 3 週", "day": "第 6 次自學", "title": "單元 4：代名詞與不定代名詞（算數學法）", "tip": "練熟 3−2=1（the other）與 mine 後面不接名詞。"}, {"week": "第 4 週", "day": "第 7 次自學", "title": "單元 6：被動語態（be + p.p.）", "tip": "掃描 by、判斷主詞是人還是東西、檢查 be 動詞。"}, {"week": "第 4 週", "day": "第 8 次自學", "title": "單元 7：關代子句與「括號消去法找真正動詞」", "tip": "數清楚一句話只能有 1 個主要動詞，刪掉 who they 重複陷阱！"}, {"week": "第 5 週", "day": "第 9 次自學", "title": "單元 8：助動詞替代、附和句與附加問句", "tip": "照鏡子配對家族（be 對 be、一般動詞派 do/does/did）。"}, {"week": "第 5 週", "day": "第 10 次自學", "title": "挑戰「🙈 單字遮罩盲解特訓（10 題）」＋ 清空錯題本", "tip": "驗證自己就算難字全塗黑，照 SOP 也能拿 80 分以上！"}, {"week": "第 6 週", "day": "第 11 次自學", "title": "挑戰「🏆 全真計時模擬測驗（18 分鐘 20 題）」", "tip": "模擬考場不告訴你單元名稱，考驗「第 1 步看選項」反應力。"}, {"week": "第 6 週", "day": "第 12 次自學", "title": "實寫 113–115 年官方歷屆試題 PDF ＋ 總複習錯題本", "tip": "打開資料夾裡的官方 PDF 實戰，錯題全清零就大功告成！"}]};
+const STORAGE_KEY = "cap_english_selfstudy_v1";
+
+// Persistent state
+let state = loadState();
+let currentUnitId = 1;
+let exampleMasked = false;
+let exampleHighlight = true;
+let maskedHighlight = true;
+
+// Mock exam session state
+let mockMode = "instant"; // 'instant' | 'timed' | 'random'
+let timedAnswers = {};
+let timedSubmitted = false;
+let timedSecondsLeft = 18 * 60;
+let timerHandle = null;
+let randomIds = [];
+let randomAnswers = {};
+
+function defaultState() {
+  return {
+    completedUnits: [],
+    planDone: [],
+    answers: {},      // { qId: selectedIndex }
+    mistakes: [],     // [ qId, ... ]
+    mistakeRetry: {}  // transient retry map not needed to persist
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    const toSave = {
+      completedUnits: state.completedUnits,
+      planDone: state.planDone,
+      answers: state.answers,
+      mistakes: state.mistakes
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  } catch (e) {}
+  updateDashboard();
+}
+
+function resetAllProgress() {
+  if (!confirm("確定要清空所有學習打卡、作答紀錄與錯題本嗎？")) return;
+  state = defaultState();
+  timedAnswers = {};
+  timedSubmitted = false;
+  randomAnswers = {};
+  stopTimer();
+  saveState();
+  renderAll();
+}
+
+function updateDashboard() {
+  const totalQ = APP_DATA.questions.length;
+  const answeredIds = Object.keys(state.answers);
+  let correctCount = 0;
+  answeredIds.forEach(id => {
+    const q = getQuestion(Number(id));
+    if (q && state.answers[id] === q.ans) correctCount++;
+  });
+  document.getElementById("statUnits").textContent = `${state.completedUnits.length} / ${APP_DATA.units.length}`;
+  document.getElementById("statAnswered").textContent = `${answeredIds.length} / ${totalQ}`;
+  document.getElementById("statAcc").textContent = answeredIds.length ? `${Math.round((correctCount / answeredIds.length) * 100)}%` : "--%";
+  document.getElementById("statMistakes").textContent = `${state.mistakes.length} 題`;
+  const badge = document.getElementById("navMistakeBadge");
+  badge.textContent = state.mistakes.length;
+  badge.style.display = state.mistakes.length > 0 ? "inline-block" : "none";
+}
+
+function getQuestion(id) {
+  return APP_DATA.questions.find(q => q.id === id);
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === `tab-${tabName}`);
+  });
+  if (tabName === "learn") renderUnitView();
+  if (tabName === "masked") renderMaskedSection();
+  if (tabName === "mock") renderMockArea();
+  if (tabName === "mistakes") renderMistakes();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function jumpToUnit(unitId) {
+  currentUnitId = unitId;
+  switchTab("learn");
+}
+
+// ==================== TAB 1: STUDY PLAN ====================
+function renderStudyPlan() {
+  const wrap = document.getElementById("studyPlanGrid");
+  wrap.innerHTML = APP_DATA.studyPlan.map((item, idx) => {
+    const done = state.planDone.includes(idx);
+    return `
+      <div class="plan-item ${done ? "done" : ""}" onclick="togglePlan(${idx})">
+        <div class="plan-check">${done ? "✓" : ""}</div>
+        <div>
+          <div class="plan-meta">${item.week}・${item.day}</div>
+          <div class="plan-title">${item.title}</div>
+          <div class="plan-tip">💡 ${item.tip}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function togglePlan(idx) {
+  const i = state.planDone.indexOf(idx);
+  if (i >= 0) state.planDone.splice(i, 1);
+  else state.planDone.push(idx);
+  saveState();
+  renderStudyPlan();
+}
+
+// ==================== TAB 2: 10 GRAMMAR UNITS ====================
+function renderUnitPills() {
+  const wrap = document.getElementById("unitPills");
+  wrap.innerHTML = APP_DATA.units.map(u => {
+    const isDone = state.completedUnits.includes(u.id);
+    const isActive = u.id === currentUnitId;
+    return `
+      <button class="unit-pill ${isActive ? "active" : ""} ${isDone ? "completed" : ""}" onclick="selectUnit(${u.id})">
+        <div class="u-num">
+          <span>單元 ${u.id}</span>
+          ${isDone ? '<span class="u-done-tag">✓ 已學完</span>' : `<span>${u.stars.slice(0,3)}</span>`}
+        </div>
+        <div class="u-name">${u.shortTitle}</div>
+      </button>
+    `;
+  }).join("");
+}
+
+function selectUnit(id) {
+  currentUnitId = id;
+  renderUnitView();
+}
+
+function toggleExampleMask() {
+  exampleMasked = !exampleMasked;
+  renderUnitView();
+}
+
+function toggleExampleHighlight() {
+  exampleHighlight = !exampleHighlight;
+  renderUnitView();
+}
+
+function toggleUnitComplete(id) {
+  const i = state.completedUnits.indexOf(id);
+  if (i >= 0) state.completedUnits.splice(i, 1);
+  else state.completedUnits.push(id);
+  saveState();
+  renderUnitView();
+}
+
+function renderUnitView() {
+  renderUnitPills();
+  const u = APP_DATA.units.find(x => x.id === currentUnitId);
+  const isDone = state.completedUnits.includes(u.id);
+  const unitQs = APP_DATA.questions.filter(q => q.section === "unit" && q.unit === u.id);
+
+  const examplesHtml = u.examples.map((ex, idx) => `
+    <div class="example-card ${exampleHighlight ? "" : "no-highlight"}">
+      <div class="example-header">
+        <span class="example-year">🎯 真題範例 ${idx + 1}｜${ex.year}</span>
+        <span style="font-size:0.82rem; color:var(--muted);">${exampleMasked ? "🙈 單字遮罩盲解模式" : "📖 完整原句模式"}</span>
+      </div>
+      <div class="example-sentence">${exampleMasked ? ex.masked : ex.normal}</div>
+      <div class="example-opts">${ex.options.map(o => `<span>${o}</span>`).join("")}</div>
+      <details>
+        <summary style="cursor:pointer; font-weight:800; color:var(--primary); font-size:0.9rem; margin-top:6px;">🔍 點開看 SOP 逐步拆解（正解：${ex.ans}）</summary>
+        <div class="example-steps">
+          ${ex.steps.map(s => `<p>${s}</p>`).join("")}
+        </div>
+      </details>
+    </div>
+  `).join("");
+
+  const content = document.getElementById("unitContent");
+  content.innerHTML = `
+    <div class="card">
+      <h2>${u.title}</h2>
+      <div class="tag-row">
+        <span class="tag tag-amber">${u.stars} ${u.count}</span>
+        ${isDone ? '<span class="tag tag-green">✓ 你已標記完成本單元</span>' : ''}
+      </div>
+
+      <div class="callout callout-blue">
+        <strong>👀 第一眼怎麼認出它？（看選項長相）</strong><br/>
+        ${u.optionLook}
+      </div>
+
+      <h3>📌 什麼情境會考這個文法？</h3>
+      <ul>
+        ${u.situation.map(s => `<li>${s}</li>`).join("")}
+      </ul>
+
+      <h3>🧭 弱底專用「3 步解題 SOP」</h3>
+      <ul class="sop-list">
+        ${u.sop.map((s, i) => `<li><span class="sop-badge">STEP ${i + 1}</span><div>${s}</div></li>`).join("")}
+      </ul>
+
+      <div class="callout callout-red">${u.trap}</div>
+
+      <h3>🎯 歷屆會考真題示範（試試看按「單字遮罩」體驗盲解！）</h3>
+      <div class="toolbar">
+        <button class="btn btn-toggle ${exampleMasked ? "on" : ""}" onclick="toggleExampleMask()">
+          ${exampleMasked ? "🙈 單字遮罩模式：開啟中（點我顯示原字）" : "🙈 開啟單字遮罩（模擬看不懂難字！）"}
+        </button>
+        <button class="btn btn-toggle ${exampleHighlight ? "on" : ""}" onclick="toggleExampleHighlight()">
+          ${exampleHighlight ? "💡 黃色暗號標記：開啟中" : "💡 顯示黃色暗號標記"}
+        </button>
+      </div>
+      ${examplesHtml}
+
+      <h3>⚡ 學完馬上檢驗：本單元即時對錯小測驗（共 ${unitQs.length} 題）</h3>
+      <p class="subtitle">點選選項馬上批改！答錯會自動幫你收進「📕 錯題本」。</p>
+      <div id="unitQuizWrap">
+        ${unitQs.map((q, idx) => renderInstantQuestionHtml(q, `練習 ${idx + 1}`, false)).join("")}
+      </div>
+
+      <div class="unit-footer">
+        <button class="btn ${isDone ? "btn-success" : "btn-primary"}" onclick="toggleUnitComplete(${u.id})">
+          ${isDone ? "✅ 已完成本單元（點此取消）" : "✅ 標記本單元為「已學會」"}
+        </button>
+        <div style="display:flex; gap:8px;">
+          ${u.id > 1 ? `<button class="btn" onclick="selectUnit(${u.id - 1})">← 上一單元</button>` : ""}
+          ${u.id < 10 ? `<button class="btn btn-primary" onclick="selectUnit(${u.id + 1})">前往單元 ${u.id + 1} →</button>` : `<button class="btn btn-amber" onclick="switchTab('masked')">🙈 前往單字遮罩盲解特訓 →</button>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== REUSABLE INSTANT QUESTION RENDERER ====================
+function renderInstantQuestionHtml(q, labelText, isMaskedSection, customAnsMap, customHandler) {
+  const letters = ["A", "B", "C", "D"];
+  const ansMap = customAnsMap || state.answers;
+  const userAns = ansMap[q.id];
+  const answered = userAns !== undefined;
+  const isCorrect = answered && userAns === q.ans;
+  const cardCls = answered ? (isCorrect ? "correct" : "wrong") : "";
+  const unitInfo = APP_DATA.units.find(u => u.id === q.unit);
+  const fnName = customHandler || "answerInstantQuestion";
+
+  return `
+    <div class="q-card ${cardCls}" id="qcard-${fnName}-${q.id}">
+      <div class="q-meta">
+        <span class="q-num">${labelText}</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          ${answered ? `<span class="tag ${isCorrect ? "tag-green" : ""}" style="${!isCorrect ? "background:var(--red-soft);color:var(--red);" : ""}">${isCorrect ? "✅ 答對了！" : `❌ 答錯（正解：${letters[q.ans]}）`}</span>` : `<button class="btn" style="padding:3px 10px;font-size:0.78rem;" onclick="toggleHint('hint-${fnName}-${q.id}')">💡 看暗號提示</button>`}
+          ${answered && q.section !== "unit" ? `<span class="tag tag-blue">單元 ${q.unit}：${unitInfo.shortTitle}</span>` : ""}
+        </div>
+      </div>
+      <div class="q-stem ${isMaskedSection && !maskedHighlight ? "no-highlight" : ""}">${q.stem}</div>
+      <div class="opt-grid">
+        ${q.options.map((opt, idx) => {
+          let cls = "";
+          if (answered) {
+            if (idx === q.ans) cls = "is-correct";
+            else if (idx === userAns) cls = "is-wrong";
+          }
+          return `
+            <button class="opt-btn ${cls}" ${answered ? "disabled" : ""} onclick="${fnName}(${q.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+      <div class="q-hint" id="hint-${fnName}-${q.id}" style="display:none;">💡 <strong>暗號提示：</strong>${q.hint}</div>
+      ${answered ? `
+        <div class="q-feedback ${isCorrect ? "ok" : "no"}">
+          <strong>${isCorrect ? "🎉 太棒了！照 SOP 順利破關：" : "💪 沒關係！我們來看 SOP 哪一步漏掉了："}</strong><br/>
+          ${q.explain}
+        </div>
+        ${q.reveal ? `
+          <details style="margin-top:8px;">
+            <summary style="cursor:pointer; font-size:0.85rem; font-weight:700; color:var(--primary);">👀 揭曉剛剛被塗黑的原句單字</summary>
+            <div class="q-reveal">${q.reveal}</div>
+          </details>
+        ` : ""}
+      ` : ""}
+    </div>
+  `;
+}
+
+function toggleHint(elId) {
+  const el = document.getElementById(elId);
+  if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+function answerInstantQuestion(qId, optIdx) {
+  const q = getQuestion(qId);
+  state.answers[qId] = optIdx;
+  if (optIdx !== q.ans) {
+    if (!state.mistakes.includes(qId)) state.mistakes.push(qId);
+  }
+  saveState();
+  // Re-render current active panel cleanly
+  const activeTab = document.querySelector(".tab-btn.active").dataset.tab;
+  if (activeTab === "learn") renderUnitView();
+  else if (activeTab === "masked") renderMaskedSection();
+  else if (activeTab === "mock") renderMockArea();
+}
+
+function resetSection(sectionName) {
+  const targets = APP_DATA.questions.filter(q =>
+    sectionName === "mock" ? (q.section === "mock" || q.section === "cloze") : q.section === sectionName
+  );
+  targets.forEach(q => { delete state.answers[q.id]; });
+  saveState();
+  if (sectionName === "masked") renderMaskedSection();
+  if (sectionName === "mock") renderMockArea();
+}
+
+// ==================== TAB 3: MASKED BLIND-SOLVE ====================
+function toggleMaskedHighlight() {
+  maskedHighlight = !maskedHighlight;
+  const btn = document.getElementById("maskedHighlightBtn");
+  btn.classList.toggle("on", maskedHighlight);
+  btn.textContent = maskedHighlight ? "💡 黃色暗號提示：開啟中" : "💡 黃色暗號提示：已關閉（純盲解！）";
+  renderMaskedSection();
+}
+
+function renderMaskedSection() {
+  const qs = APP_DATA.questions.filter(q => q.section === "masked");
+  let done = 0, ok = 0;
+  qs.forEach(q => {
+    if (state.answers[q.id] !== undefined) {
+      done++;
+      if (state.answers[q.id] === q.ans) ok++;
+    }
+  });
+  document.getElementById("maskedScoreLabel").textContent = done > 0 ? `進度：${done}/10｜答對：${ok} 題（${Math.round(ok/done*100)}%）` : "尚未開始作答";
+  document.getElementById("maskedQuestionsWrap").innerHTML = qs
+    .map((q, idx) => renderInstantQuestionHtml(q, `盲解第 ${idx + 1} 題`, true))
+    .join("");
+}
+
+// ==================== TAB 4: MOCK EXAM ====================
+const CLOZE_PASSAGE_HTML = `
+  <div class="cloze-box">
+    <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">📖 綜合克漏字閱讀（第 16–20 題）</div>
+    <p style="margin:6px 0;">Max <span class="cloze-blank">(56)</span> a very shy boy in elementary school. Whenever a teacher asked him a question in class, his face would turn red and he could hardly say a word.</p>
+    <p style="margin:6px 0;">Things changed when he joined the school drama club in eighth grade. At first, he only helped move chairs and clean the stage. One day, the main actor got sick right before the big show, and the teacher asked Max to take his place. Max was nervous, <span class="cloze-blank">(57)</span> he decided to give it a try.</p>
+    <p style="margin:6px 0;">When he stepped onto the stage, everyone in the hall <span class="cloze-blank">(58)</span> quietly for the show to start. Max took a deep breath and spoke his lines clearly. After the show, all the students stood up and cheered loudly for him!</p>
+    <p style="margin:6px 0;">Ever since that day, Max <span class="cloze-blank">(59)</span> much more confident. He now loves talking to people and making new friends. <span class="cloze-blank">(60)</span>, he even volunteered to host this year's school talent show!</p>
+  </div>
+`;
+
+function setMockMode(mode) {
+  mockMode = mode;
+  stopTimer();
+  document.getElementById("modeInstantBtn").className = `btn ${mode === "instant" ? "btn-primary" : ""}`;
+  document.getElementById("modeTimedBtn").className = `btn ${mode === "timed" ? "btn-primary" : ""}`;
+  document.getElementById("modeRandomBtn").className = `btn ${mode === "random" ? "btn-amber" : ""}`;
+
+  if (mode === "timed") {
+    timedAnswers = {};
+    timedSubmitted = false;
+    timedSecondsLeft = 18 * 60;
+    startTimer();
+  } else if (mode === "random") {
+    startNewRandomQuiz();
+    return;
+  }
+  renderMockArea();
+}
+
+function startNewRandomQuiz() {
+  const pool = [...APP_DATA.questions];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  randomIds = pool.slice(0, 10).map(q => q.id);
+  randomAnswers = {};
+  renderMockArea();
+}
+
+function answerRandomQuestion(qId, optIdx) {
+  const q = getQuestion(qId);
+  randomAnswers[qId] = optIdx;
+  state.answers[qId] = optIdx;
+  if (optIdx !== q.ans && !state.mistakes.includes(qId)) {
+    state.mistakes.push(qId);
+  }
+  saveState();
+  renderMockArea();
+}
+
+function startTimer() {
+  stopTimer();
+  timerHandle = setInterval(() => {
+    if (timedSubmitted) { stopTimer(); return; }
+    timedSecondsLeft--;
+    const el = document.getElementById("examTimer");
+    if (el) el.textContent = formatTime(timedSecondsLeft);
+    if (timedSecondsLeft <= 0) {
+      stopTimer();
+      submitTimedExam();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, sec);
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const r = String(s % 60).padStart(2, "0");
+  return `${m}:${r}`;
+}
+
+function selectTimedOption(qId, optIdx) {
+  if (timedSubmitted) return;
+  timedAnswers[qId] = optIdx;
+  renderMockArea();
+}
+
+function submitTimedExam() {
+  stopTimer();
+  timedSubmitted = true;
+  const examQs = APP_DATA.questions.filter(q => q.section === "mock" || q.section === "cloze");
+  examQs.forEach(q => {
+    const a = timedAnswers[q.id];
+    if (a !== undefined) {
+      state.answers[q.id] = a;
+      if (a !== q.ans && !state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+    }
+  });
+  saveState();
+  renderMockArea();
+  window.scrollTo({ top: 180, behavior: "smooth" });
+}
+
+function renderMockArea() {
+  const wrap = document.getElementById("mockArea");
+  const singleQs = APP_DATA.questions.filter(q => q.section === "mock");
+  const clozeQs = APP_DATA.questions.filter(q => q.section === "cloze");
+  const allMock = [...singleQs, ...clozeQs];
+
+  if (mockMode === "instant") {
+    let done = 0, ok = 0;
+    allMock.forEach(q => {
+      if (state.answers[q.id] !== undefined) { done++; if (state.answers[q.id] === q.ans) ok++; }
+    });
+    wrap.innerHTML = `
+      <div class="toolbar">
+        <button class="btn" onclick="resetSection('mock')">🔄 重寫這 20 題</button>
+        <span style="font-weight:800; color:var(--primary);">進度：${done}/20｜答對：${ok} 題</span>
+      </div>
+      <h3>一、綜合單題（第 1–15 題）</h3>
+      ${singleQs.map((q, idx) => renderInstantQuestionHtml(q, `模擬單題 ${idx + 1}`, false)).join("")}
+      <h3>二、文法克漏字（第 16–20 題）</h3>
+      ${CLOZE_PASSAGE_HTML}
+      ${clozeQs.map((q, idx) => renderInstantQuestionHtml(q, `克漏字第 ${idx + 16} 題`, false)).join("")}
+    `;
+    return;
+  }
+
+  if (mockMode === "random") {
+    if (randomIds.length === 0) startNewRandomQuiz();
+    const rQs = randomIds.map(id => getQuestion(id));
+    let done = 0, ok = 0;
+    rQs.forEach(q => {
+      if (randomAnswers[q.id] !== undefined) { done++; if (randomAnswers[q.id] === q.ans) ok++; }
+    });
+    wrap.innerHTML = `
+      <div class="toolbar">
+        <button class="btn btn-amber" onclick="startNewRandomQuiz()">🎲 重新洗牌抽新 10 題</button>
+        <span style="font-weight:800; color:var(--primary);">本次快刷進度：${done}/10｜答對：${ok} 題${done === 10 ? `（得分 ${ok * 10} 分！）` : ""}</span>
+      </div>
+      ${rQs.map((q, idx) => renderInstantQuestionHtml(q, `隨機第 ${idx + 1} 題`, q.section === "masked", randomAnswers, "answerRandomQuestion")).join("")}
+    `;
+    return;
+  }
+
+  // Timed Exam Mode
+  const letters = ["A", "B", "C", "D"];
+  const answeredCount = Object.keys(timedAnswers).length;
+  let resultHtml = "";
+  if (timedSubmitted) {
+    let score = 0;
+    allMock.forEach(q => { if (timedAnswers[q.id] === q.ans) score++; });
+    const pct = Math.round((score / allMock.length) * 100);
+    let comment = "💪 先別氣餒！答錯的題目都已自動收進「📕 我的錯題本」，去把錯題對應的單元 SOP 重看一遍，馬上就會進步！";
+    if (pct >= 85) comment = "🏆 太神啦！你的會考文法 SOP 已經非常穩固，直接上考場完全沒問題！";
+    else if (pct >= 65) comment = "👏 表現很穩！已經穩拿會考文法基本盤，把錯的幾題收尾就能衝向 B+ / A！";
+    resultHtml = `
+      <div class="result-banner">
+        <div style="font-weight:800; color:var(--green);">🎉 計時模擬測驗交卷結果</div>
+        <div class="result-score">${score} / ${allMock.length} 題（${pct} 分）</div>
+        <p style="margin:6px 0 12px; font-weight:600;">${comment}</p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="setMockMode('timed')">🔄 再挑戰一次</button>
+          <button class="btn btn-danger" onclick="switchTab('mistakes')">📕 立刻去錯題本訂正</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const renderTimedQ = (q, label) => {
+    const picked = timedAnswers[q.id];
+    const isCorrect = timedSubmitted && picked === q.ans;
+    const cls = timedSubmitted ? (isCorrect ? "correct" : "wrong") : "";
+    return `
+      <div class="q-card ${cls}">
+        <div class="q-meta">
+          <span class="q-num">${label}</span>
+          ${timedSubmitted ? `<span class="tag ${isCorrect ? "tag-green" : ""}" style="${!isCorrect ? "background:var(--red-soft);color:var(--red);" : ""}">${isCorrect ? "✅ 答對" : `❌ 正解：${letters[q.ans]}`}</span>` : ""}
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        <div class="opt-grid">
+          ${q.options.map((opt, idx) => {
+            let bcls = "";
+            if (!timedSubmitted) {
+              if (picked === idx) bcls = "selected";
+            } else {
+              if (idx === q.ans) bcls = "is-correct";
+              else if (idx === picked) bcls = "is-wrong";
+            }
+            return `
+              <button class="opt-btn ${bcls}" ${timedSubmitted ? "disabled" : ""} onclick="selectTimedOption(${q.id}, ${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${timedSubmitted ? `<div class="q-feedback ${isCorrect ? "ok" : "no"}"><strong>SOP 解析：</strong>${q.explain}</div>` : ""}
+      </div>
+    `;
+  };
+
+  wrap.innerHTML = `
+    <div class="exam-bar">
+      <div>
+        <div style="font-size:0.82rem; opacity:0.8;">⏱️ 剩餘時間</div>
+        <div class="timer-display" id="examTimer">${formatTime(timedSecondsLeft)}</div>
+      </div>
+      <div style="font-weight:700;">已作答：${answeredCount} / 20 題</div>
+      ${!timedSubmitted ? `<button class="btn btn-success" onclick="submitTimedExam()">✅ 交卷並立即批改</button>` : `<button class="btn" onclick="setMockMode('timed')">🔄 重新計時測驗</button>`}
+    </div>
+    ${resultHtml}
+    <h3>一、綜合單題（第 1–15 題）</h3>
+    ${singleQs.map((q, idx) => renderTimedQ(q, `第 ${idx + 1} 題`)).join("")}
+    <h3>二、文法克漏字（第 16–20 題）</h3>
+    ${CLOZE_PASSAGE_HTML}
+    ${clozeQs.map((q, idx) => renderTimedQ(q, `第 ${idx + 16} 題`)).join("")}
+    ${!timedSubmitted ? `<div style="text-align:center; margin-top:16px;"><button class="btn btn-success" style="padding:12px 28px; font-size:1rem;" onclick="submitTimedExam()">✅ 全部寫完了，交卷批改！</button></div>` : ""}
+  `;
+}
+
+// ==================== TAB 5: MISTAKE NOTEBOOK ====================
+let mistakeRetryMap = {};
+
+function answerMistakeRetry(qId, optIdx) {
+  mistakeRetryMap[qId] = optIdx;
+  renderMistakes();
+}
+
+function removeMistake(qId) {
+  state.mistakes = state.mistakes.filter(id => id !== qId);
+  delete mistakeRetryMap[qId];
+  saveState();
+  renderMistakes();
+}
+
+function renderMistakes() {
+  const wrap = document.getElementById("mistakesWrap");
+  if (state.mistakes.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <div class="big-emoji">🎉</div>
+        <h3 style="margin:0 0 6px; color:#0f172a;">目前沒有待複習的錯題！</h3>
+        <p>快去「10大文法教學」、「單字遮罩特訓」或「綜合練習」寫題目，答錯的題目會自動出現在這裡幫你複習喔。</p>
+      </div>
+    `;
+    return;
+  }
+  const letters = ["A", "B", "C", "D"];
+  wrap.innerHTML = state.mistakes.map((qId, idx) => {
+    const q = getQuestion(qId);
+    const u = APP_DATA.units.find(x => x.id === q.unit);
+    const retryPick = mistakeRetryMap[qId];
+    const retried = retryPick !== undefined;
+    const retryOk = retried && retryPick === q.ans;
+    return `
+      <div class="q-card ${retried ? (retryOk ? "correct" : "wrong") : ""}">
+        <div class="q-meta">
+          <span class="q-num">錯題 ${idx + 1}（原第 ${q.id} 題）</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="jump-link" onclick="jumpToUnit(${q.unit})">📖 回去複習：單元 ${q.unit} ${u.shortTitle}</button>
+            ${!retried ? `<button class="btn" style="padding:3px 10px;font-size:0.78rem;" onclick="toggleHint('mhint-${q.id}')">💡 看暗號提示</button>` : ""}
+          </div>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        <div class="opt-grid">
+          ${q.options.map((opt, oIdx) => {
+            let cls = "";
+            if (retried) {
+              if (oIdx === q.ans) cls = "is-correct";
+              else if (oIdx === retryPick) cls = "is-wrong";
+            }
+            return `
+              <button class="opt-btn ${cls}" ${retried ? "disabled" : ""} onclick="answerMistakeRetry(${q.id}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="q-hint" id="mhint-${q.id}" style="display:none;">💡 <strong>暗號提示：</strong>${q.hint}</div>
+        ${retried ? `
+          <div class="q-feedback ${retryOk ? "ok" : "no"}">
+            <strong>${retryOk ? "🎉 這次答對了！你已經破解這題的 SOP！" : "💪 還差一點點，再看一次 SOP 拆解："}</strong><br/>
+            ${q.explain}
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            ${retryOk ? `<button class="btn btn-success" onclick="removeMistake(${q.id})">✅ 我已學會，移出錯題本！</button>` : `<button class="btn" onclick="delete mistakeRetryMap[${q.id}]; renderMistakes();">🔄 再重寫一次</button>`}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAll() {
+  updateDashboard();
+  renderStudyPlan();
+  renderUnitView();
+  renderMaskedSection();
+  renderMockArea();
+  renderMistakes();
+}
+
+renderAll();
+</script>
+</body>
+</html>
