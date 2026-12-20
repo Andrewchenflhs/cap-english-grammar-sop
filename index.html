@@ -440,6 +440,19 @@
   .btn-danger { background: var(--red-soft); border-color: #fca5a5; color: var(--red); }
   .btn-toggle.on { background: #1e293b; border-color: #1e293b; color: #fff; }
 
+  /* Bookmark (review) checkbox button */
+  .bm-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1.5px dashed #f59e0b; background: #fffbeb; color: #92400e;
+    border-radius: 999px; padding: 4px 11px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: all 0.16s; vertical-align: middle;
+  }
+  .bm-btn:hover { background: #fef3c7; }
+  .bm-btn.on { border-style: solid; border-color: #f59e0b; background: #f59e0b; color: #fff; }
+  .review-section-title { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 1.08rem; font-weight: 800; color: #0f172a; }
+  .review-card { border: 1.5px solid #fcd34d; background: #fffdf5; border-radius: 13px; padding: 16px 18px; margin-bottom: 14px; }
+  .review-select { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 0.88rem; font-weight: 700; background: #fff; color: var(--text); }
+
   /* Interactive Question Card */
   .q-card {
     border: 1.5px solid var(--border);
@@ -629,6 +642,7 @@
       <button class="tab-btn" data-tab="masked" onclick="switchTab('masked')">🙈 單字遮罩盲解特訓</button>
       <button class="tab-btn" data-tab="mock" onclick="switchTab('mock')">🏆 綜合練習與模擬考</button>
       <button class="tab-btn" data-tab="mistakes" onclick="switchTab('mistakes')">📕 我的錯題本 <span class="badge-count" id="navMistakeBadge">0</span></button>
+      <button class="tab-btn" data-tab="review" onclick="switchTab('review')">⭐ 重點複習 <span class="badge-count" id="navReviewBadge" style="background:#f59e0b;">0</span></button>
     </div>
   </div>
 </nav>
@@ -654,7 +668,7 @@
         <div class="sop-step">
           <span class="step-num">STEP 3｜10 分鐘</span>
           <div class="step-title">立刻寫本單元「即時互動題」</div>
-          <p>寫完立刻顯示對錯、中文翻譯與完整句朗讀；卡住時可先按「💡 看暗號提示」再選。</p>
+          <p>寫完立刻顯示對錯、中文翻譯與完整句朗讀；覺得容易忘記的，順手勾選「☐ 容易忘記，加入複習」。</p>
         </div>
         <div class="sop-step">
           <span class="step-num">STEP 4｜5 分鐘</span>
@@ -786,6 +800,15 @@
     </div>
   </section>
 
+  <!-- ==================== TAB 6: BOOKMARKED QUICK REVIEW ==================== -->
+  <section id="tab-review" class="tab-panel">
+    <div class="card">
+      <h2>⭐ 我的重點複習（容易忘記／特別重要）</h2>
+      <p class="subtitle">在學習與練習過程中勾選「☐ 容易忘記，加入複習」的<strong>文法 SOP 重點卡、真題範例與練習題</strong>，都會自動整理在這裡。學完單元或考前花 10 分鐘快速掃一遍，就能把最容易忘的觀念重新喚醒！</p>
+      <div id="reviewWrap"></div>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -910,7 +933,8 @@ function defaultState() {
     completedUnits: [],
     planDone: [],
     answers: {},
-    mistakes: []
+    mistakes: [],
+    bookmarks: []
   };
 }
 
@@ -930,7 +954,8 @@ function saveState() {
       completedUnits: state.completedUnits,
       planDone: state.planDone,
       answers: state.answers,
-      mistakes: state.mistakes
+      mistakes: state.mistakes,
+      bookmarks: state.bookmarks
     }));
   } catch (e) {}
   updateDashboard();
@@ -963,6 +988,11 @@ function updateDashboard() {
   const badge = document.getElementById("navMistakeBadge");
   badge.textContent = state.mistakes.length;
   badge.style.display = state.mistakes.length > 0 ? "inline-block" : "none";
+  const rBadge = document.getElementById("navReviewBadge");
+  if (rBadge) {
+    rBadge.textContent = state.bookmarks.length;
+    rBadge.style.display = state.bookmarks.length > 0 ? "inline-block" : "none";
+  }
 }
 
 function getQuestion(id) {
@@ -981,6 +1011,7 @@ function switchTab(tabName) {
   if (tabName === "masked") renderMaskedSection();
   if (tabName === "mock") renderMockArea();
   if (tabName === "mistakes") renderMistakes();
+  if (tabName === "review") renderReview();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1069,6 +1100,7 @@ function renderUnitView() {
         <span class="example-year">🎯 真題範例 ${idx + 1}｜${ex.year}</span>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button class="speak-btn" onclick="speakExample(${u.id}, ${idx}, this)" title="朗讀完整正確英文例句">🔊 朗讀完整例句</button>
+          ${bmBtn('ex-' + u.id + '-' + idx)}
         </div>
       </div>
       <div class="example-sentence">${exampleMasked ? ex.masked : ex.normal}</div>
@@ -1109,7 +1141,10 @@ function renderUnitView() {
         ${u.situation.map(s => `<li>${s}</li>`).join("")}
       </ul>
 
-      <h3>🧭 弱底專用「3 步解題 SOP」</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 8px;">
+        <h3 style="margin:0;">🧭 弱底專用「3 步解題 SOP」</h3>
+        ${bmBtn('unit-' + u.id, '本單元 SOP 容易忘，加入複習')}
+      </div>
       <ul class="sop-list">
         ${u.sop.map((s, i) => `<li><span class="sop-badge">STEP ${i + 1}</span><div>${s}</div></li>`).join("")}
       </ul>
@@ -1133,6 +1168,11 @@ function renderUnitView() {
         ${unitQs.map((q, idx) => renderInstantQuestionHtml(q, `練習 ${idx + 1}`, false)).join("")}
       </div>
 
+      <div class="callout callout-amber" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span>⭐ <strong>學完本單元了嗎？</strong>把覺得容易忘記的 SOP、範例或題目勾選起來，到「⭐ 重點複習」集中快速複習！（目前已勾選 ${state.bookmarks.length} 項）</span>
+        <button class="btn btn-amber" onclick="switchTab('review')">⭐ 前往重點複習</button>
+      </div>
+
       <div class="unit-footer">
         <button class="btn ${isDone ? "btn-success" : "btn-primary"}" onclick="toggleUnitComplete(${u.id})">
           ${isDone ? "✅ 已完成本單元（點此取消）" : "✅ 標記本單元為「已學會」"}
@@ -1147,7 +1187,7 @@ function renderUnitView() {
 }
 
 // ==================== REUSABLE INSTANT QUESTION RENDERER ====================
-function renderInstantQuestionHtml(q, labelText, isMaskedSection, customAnsMap, customHandler) {
+function renderInstantQuestionHtml(q, labelText, isMaskedSection, customAnsMap, customHandler, reviewShow) {
   const letters = ["A", "B", "C", "D"];
   const ansMap = customAnsMap || state.answers;
   const userAns = ansMap[q.id];
@@ -1170,10 +1210,11 @@ function renderInstantQuestionHtml(q, labelText, isMaskedSection, customAnsMap, 
             : (canSpeakBefore ? `<button class="speak-btn" onclick="speakQuestion(${q.id}, false, this)" title="朗讀題目句子">🔊 聽題目</button>` : "")
           }
           ${answered
-            ? `<span class="tag ${isCorrect ? "tag-green" : ""}" style="${!isCorrect ? "background:var(--red-soft);color:var(--red);" : ""}">${isCorrect ? "✅ 答對了！" : `❌ 答錯（正解：${letters[q.ans]}）`}</span>`
+            ? `<span class="tag ${isCorrect ? "tag-green" : ""}" style="${!isCorrect ? "background:var(--red-soft);color:var(--red);" : ""}">${isCorrect ? (reviewShow ? `📖 正解：${letters[q.ans]}` : "✅ 答對了！") : `❌ 答錯（正解：${letters[q.ans]}）`}</span>`
             : `<button class="btn" style="padding:3px 10px;font-size:0.78rem;" onclick="toggleHint('hint-${fnName}-${q.id}')">💡 看暗號提示</button>`
           }
           ${answered && q.section !== "unit" ? `<span class="tag tag-blue">單元 ${q.unit}：${unitInfo.shortTitle}</span>` : ""}
+          ${bmBtn('q-' + q.id)}
         </div>
       </div>
       <div class="q-stem ${isMaskedSection && !maskedHighlight ? "no-highlight" : ""}">${q.stem}</div>
@@ -1196,7 +1237,7 @@ function renderInstantQuestionHtml(q, labelText, isMaskedSection, customAnsMap, 
       ${answered ? `
         <div class="zh-box"><strong>📖 中文翻譯：</strong>${q.zh}</div>
         <div class="q-feedback ${isCorrect ? "ok" : "no"}">
-          <strong>${isCorrect ? "🎉 太棒了！照 SOP 順利破關：" : "💪 沒關係！我們來看 SOP 哪一步漏掉了："}</strong><br/>
+          <strong>${isCorrect ? (reviewShow ? "🧭 SOP 解析：" : "🎉 太棒了！照 SOP 順利破關：") : "💪 沒關係！我們來看 SOP 哪一步漏掉了："}</strong><br/>
           ${q.explain}
         </div>
         ${q.reveal ? `
@@ -1454,6 +1495,7 @@ function renderMockArea() {
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${timedSubmitted ? `<button class="speak-btn" onclick="speakQuestion(${q.id}, true, this)">🔊 朗讀完整句子</button>` : `<button class="speak-btn" onclick="speakQuestion(${q.id}, false, this)">🔊 聽題目</button>`}
             ${timedSubmitted ? `<span class="tag ${isCorrect ? "tag-green" : ""}" style="${!isCorrect ? "background:var(--red-soft);color:var(--red);" : ""}">${isCorrect ? "✅ 答對" : `❌ 正解：${letters[q.ans]}`}</span>` : ""}
+            ${bmBtn('q-' + q.id)}
           </div>
         </div>
         <div class="q-stem">${q.stem}</div>
@@ -1543,6 +1585,7 @@ function renderMistakes() {
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${retried ? `<button class="speak-btn" onclick="speakQuestion(${q.id}, true, this)">🔊 朗讀完整句子</button>` : (q.section !== "masked" ? `<button class="speak-btn" onclick="speakQuestion(${q.id}, false, this)">🔊 聽題目</button>` : "")}
             <button class="jump-link" onclick="jumpToUnit(${q.unit})">📖 複習：單元 ${q.unit} ${u.shortTitle}</button>
+            ${bmBtn('q-' + q.id)}
             ${!retried ? `<button class="btn" style="padding:3px 10px;font-size:0.78rem;" onclick="toggleHint('mhint-${q.id}')">💡 看暗號提示</button>` : ""}
           </div>
         </div>
@@ -1578,6 +1621,175 @@ function renderMistakes() {
   }).join("");
 }
 
+// ==================== BOOKMARKS & TAB 6: QUICK REVIEW ====================
+let reviewFilter = "all";
+let reviewHideAnswers = true;
+let reviewRetryMap = {};
+
+function bmBtn(key, offLabel) {
+  const on = (state.bookmarks || []).includes(key);
+  return `<button class="bm-btn ${on ? "on" : ""}" onclick="toggleBookmark('${key}')" title="容易忘記或特別重要？勾選後可到「⭐ 重點複習」快速複習">${on ? "☑ 已加入重點複習" : "☐ " + (offLabel || "容易忘記，加入複習")}</button>`;
+}
+
+function toggleBookmark(key) {
+  if (!state.bookmarks) state.bookmarks = [];
+  const i = state.bookmarks.indexOf(key);
+  if (i >= 0) state.bookmarks.splice(i, 1);
+  else state.bookmarks.push(key);
+  saveState();
+  rerenderActiveTab();
+}
+
+function rerenderActiveTab() {
+  const t = document.querySelector(".tab-btn.active").dataset.tab;
+  if (t === "learn") renderUnitView();
+  else if (t === "masked") renderMaskedSection();
+  else if (t === "mock") renderMockArea();
+  else if (t === "mistakes") renderMistakes();
+  else if (t === "review") renderReview();
+}
+
+function parseBookmarks() {
+  const units = [], examples = [], qs = [];
+  (state.bookmarks || []).forEach(k => {
+    const p = k.split("-");
+    if (p[0] === "unit") units.push(Number(p[1]));
+    else if (p[0] === "ex") examples.push({ unit: Number(p[1]), idx: Number(p[2]), key: k });
+    else if (p[0] === "q") qs.push(Number(p[1]));
+  });
+  return { units, examples, qs };
+}
+
+function setReviewFilter(v) { reviewFilter = v; renderReview(); }
+function toggleReviewHide() { reviewHideAnswers = !reviewHideAnswers; reviewRetryMap = {}; stopSpeaking(); renderReview(); }
+function resetReviewRetry() { reviewRetryMap = {}; renderReview(); }
+function clearAllBookmarks() {
+  if (!confirm("確定要清空所有「重點複習」勾選嗎？")) return;
+  state.bookmarks = [];
+  saveState();
+  renderReview();
+}
+function answerReviewRetry(qId, optIdx) {
+  const q = getQuestion(qId);
+  reviewRetryMap[qId] = optIdx;
+  state.answers[qId] = optIdx;
+  if (optIdx !== q.ans && !state.mistakes.includes(qId)) state.mistakes.push(qId);
+  saveState();
+  renderReview();
+}
+
+function renderReview() {
+  const wrap = document.getElementById("reviewWrap");
+  if (!wrap) return;
+  const bm = parseBookmarks();
+  const total = (state.bookmarks || []).length;
+  if (total === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <div class="big-emoji">⭐</div>
+        <h3 style="margin:0 0 6px; color:#0f172a;">還沒有勾選任何重點喔！</h3>
+        <p>在「📚 10大文法教學」的 SOP、真題範例，或任何練習題右上角，點一下「☐ 容易忘記，加入複習」，就會自動收進這裡。</p>
+        <button class="btn btn-primary" onclick="switchTab('learn')">📚 前往文法教學</button>
+      </div>
+    `;
+    return;
+  }
+
+  const counts = {};
+  const bump = uid => { counts[uid] = (counts[uid] || 0) + 1; };
+  bm.units.forEach(bump);
+  bm.examples.forEach(e => bump(e.unit));
+  bm.qs.forEach(id => { const q = getQuestion(id); if (q) bump(q.unit); });
+  if (reviewFilter !== "all" && !counts[reviewFilter]) reviewFilter = "all";
+  const matchUnit = uid => reviewFilter === "all" || Number(reviewFilter) === uid;
+
+  const units = bm.units.filter(matchUnit).sort((a, b) => a - b);
+  const exs = bm.examples.filter(e => {
+    const u = APP_DATA.units.find(x => x.id === e.unit);
+    return matchUnit(e.unit) && u && u.examples[e.idx];
+  }).sort((a, b) => (a.unit - b.unit) || (a.idx - b.idx));
+  const qs = bm.qs.map(getQuestion).filter(q => q && matchUnit(q.unit)).sort((a, b) => (a.unit - b.unit) || (a.id - b.id));
+
+  const selectOpts = `<option value="all" ${reviewFilter === "all" ? "selected" : ""}>全部單元（${total} 項）</option>` +
+    APP_DATA.units.filter(u => counts[u.id]).map(u =>
+      `<option value="${u.id}" ${String(reviewFilter) === String(u.id) ? "selected" : ""}>單元 ${u.id}：${u.shortTitle}（${counts[u.id]} 項）</option>`
+    ).join("");
+
+  const unitCardsHtml = units.map(uid => {
+    const u = APP_DATA.units.find(x => x.id === uid);
+    const sopHtml = `<ul class="sop-list">${u.sop.map((s, i) => `<li><span class="sop-badge">STEP ${i + 1}</span><div>${s}</div></li>`).join("")}</ul><div class="callout callout-red">${u.trap}</div>`;
+    return `
+      <div class="review-card">
+        <div class="example-header">
+          <span class="example-year">📌 單元 ${u.id}：${u.shortTitle}</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            ${bmBtn('unit-' + u.id)}
+            <button class="jump-link" onclick="jumpToUnit(${u.id})">📖 回到完整教學</button>
+          </div>
+        </div>
+        <div style="font-weight:800; margin:4px 0;">${u.title}</div>
+        <div class="callout callout-blue"><strong>👀 選項長相：</strong>${u.optionLook}</div>
+        ${reviewHideAnswers
+          ? `<details><summary style="cursor:pointer; font-weight:800; color:var(--primary);">🧠 先在心裡默念 3 步 SOP，再點開對照</summary>${sopHtml}</details>`
+          : sopHtml}
+      </div>
+    `;
+  }).join("");
+
+  const exCardsHtml = exs.map(e => {
+    const u = APP_DATA.units.find(x => x.id === e.unit);
+    const ex = u.examples[e.idx];
+    const answerBlock = `
+      <div class="zh-box"><strong>📖 中文翻譯：</strong>${ex.zh}</div>
+      <div class="example-steps"><p><strong>✅ 正解：${ex.ans}</strong></p>${ex.steps.map(s => `<p>${s}</p>`).join("")}</div>
+    `;
+    return `
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-year">🎯 單元 ${u.id}｜${ex.year}</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="speak-btn" onclick="speakExample(${u.id}, ${e.idx}, this)">🔊 朗讀完整例句</button>
+            ${bmBtn(e.key)}
+          </div>
+        </div>
+        <div class="example-sentence">${ex.normal}</div>
+        <div class="example-opts">${ex.options.map(o => `<span>${o}</span>`).join("")}</div>
+        ${reviewHideAnswers
+          ? `<details><summary style="cursor:pointer; font-weight:800; color:var(--primary); font-size:0.9rem;">🔍 先自己想答案，再點開看正解、中文翻譯與 SOP</summary>${answerBlock}</details>`
+          : answerBlock}
+      </div>
+    `;
+  }).join("");
+
+  const qCardsHtml = qs.map((q, i) => {
+    const label = `重點題 ${i + 1}｜單元 ${q.unit}`;
+    if (reviewHideAnswers) {
+      return renderInstantQuestionHtml(q, label, q.section === "masked", reviewRetryMap, "answerReviewRetry", false);
+    }
+    const showMap = {};
+    showMap[q.id] = q.ans;
+    return renderInstantQuestionHtml(q, label, q.section === "masked", showMap, "answerReviewRetry", true);
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="toolbar">
+      <select class="review-select" onchange="setReviewFilter(this.value)">${selectOpts}</select>
+      <button class="btn btn-toggle ${reviewHideAnswers ? "on" : ""}" onclick="toggleReviewHide()">
+        ${reviewHideAnswers ? "🙈 自我測驗模式：答案先藏起來" : "📖 快速瀏覽模式：直接看答案"}
+      </button>
+      ${reviewHideAnswers && qs.length ? `<button class="btn" onclick="resetReviewRetry()">🔄 重新測驗重點題</button>` : ""}
+      <button class="btn btn-danger" style="margin-left:auto;" onclick="clearAllBookmarks()">🗑️ 清空全部勾選</button>
+    </div>
+    <div class="callout callout-amber">
+      目前顯示：<strong>${units.length}</strong> 張文法 SOP 重點卡、<strong>${exs.length}</strong> 題真題範例、<strong>${qs.length}</strong> 題練習題。<br/>
+      💡 建議用法：先用「🙈 自我測驗模式」回想，確定真的記住了，再把勾選取消（☑ → ☐），讓重點清單越來越短！
+    </div>
+    ${units.length ? `<div class="review-section-title">📌 文法 SOP 重點卡（${units.length}）</div>${unitCardsHtml}` : ""}
+    ${exs.length ? `<div class="review-section-title">🎯 真題範例（${exs.length}）</div>${exCardsHtml}` : ""}
+    ${qs.length ? `<div class="review-section-title">✍️ 練習題（${qs.length}）</div>${qCardsHtml}` : ""}
+  `;
+}
+
 function renderAll() {
   updateDashboard();
   renderStudyPlan();
@@ -1585,6 +1797,7 @@ function renderAll() {
   renderMaskedSection();
   renderMockArea();
   renderMistakes();
+  renderReview();
 }
 
 renderAll();
