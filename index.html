@@ -68,6 +68,7 @@
     transition: all 0.16s;
   }
   .hero-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  a.hero-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(120px, 1fr));
@@ -636,6 +637,7 @@
         <p>106–115 十年文法 SOP × 單字盲解 × 🔊 真人語音朗讀 × 中文翻譯 × 即時批改題庫</p>
       </div>
       <div class="hero-actions">
+        <a class="hero-btn" href="./會考英文_高頻文法SOP小卡手冊.pdf" download="會考英文_高頻文法SOP小卡手冊.pdf">📄 下載小卡 PDF</a>
         <button class="hero-btn" id="speedToggleBtn" onclick="toggleSpeechRate()">🐢 語音速度：慢速清晰 (0.8x)</button>
         <button class="hero-btn" onclick="resetAllProgress()">🔄 重置紀錄</button>
       </div>
@@ -711,6 +713,7 @@
       <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="switchTab('learn')">🚀 立刻開始第 1 單元教學 →</button>
         <button class="btn btn-amber" onclick="switchTab('masked')">🙈 先試玩「單字看不懂盲解挑戰」</button>
+        <a class="btn" style="text-decoration:none;" href="./會考英文_高頻文法SOP小卡手冊.pdf" download="會考英文_高頻文法SOP小卡手冊.pdf">📄 下載列印版文法小卡 PDF（7頁）</a>
       </div>
     </div>
 
